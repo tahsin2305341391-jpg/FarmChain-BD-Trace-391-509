@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-slate-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-600;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .card-body {
+    @apply p-5 sm:p-6;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+  .input {
+    @apply block min-h-[2.75rem] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm
+      placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15
+      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+  }
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white shadow-sm hover:bg-brand-800 active:bg-brand-900 focus-visible:ring-brand-500;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-brand-500;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-brand-500;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:ring-red-500;
+  }
+  .btn-light {
+    @apply btn bg-white text-brand-800 shadow-sm hover:bg-brand-50 focus-visible:ring-white;
+  }
+  .btn-outline-light {
+    @apply btn text-white ring-1 ring-inset ring-white/40 hover:bg-white/10 focus-visible:ring-white;
+  }
+  .btn-sm {
+    @apply min-h-[2.25rem] rounded-lg px-3 py-1.5 text-xs;
+  }
+  .table-base {
+    @apply min-w-full divide-y divide-slate-200 text-sm;
+  }
+  .table-base thead th {
+    @apply bg-slate-50 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500;
+  }
+  .table-base tbody td {
+    @apply px-4 py-3.5 align-middle text-slate-700;
+  }
+  .table-base tbody tr {
+    @apply transition hover:bg-brand-50/50;
+  }
+  .hash {
+    @apply break-all font-mono text-[11px] leading-relaxed text-slate-500;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-slate-200/70;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  /* Photo frame: shows a designed field-pattern background until (or unless) the image loads. */
+  .photo-fallback {
+    background-color: #145c3d;
+    background-image:
+      radial-gradient(120% 80% at 80% 0%, rgba(134, 201, 90, 0.35) 0%, transparent 60%),
+      repeating-linear-gradient(-28deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 26px),
+      linear-gradient(160deg, #1a7548 0%, #145c3d 45%, #0b3a26 100%);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* html5-qrcode renders its own UI; tidy it to match the design. */
+#qr-reader {
+  border: none !important;
+}
+#qr-reader video {
+  border-radius: 1rem;
+  object-fit: cover;
+}
+#qr-reader__dashboard_section_csr button,
+#qr-reader__dashboard_section_swaplink {
+  margin: 0.5rem 0.25rem;
+}
+#qr-reader__dashboard_section_csr button {
+  border-radius: 0.75rem;
+  background: #145c3d;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+#qr-reader__dashboard_section_swaplink {
+  color: #145c3d;
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
