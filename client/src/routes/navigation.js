@@ -1,0 +1,40 @@
+/** Sidebar navigation for each authenticated role. */
+export const NAVIGATION = {
+  FARMER: [
+    { to: '/app', label: 'Dashboard', icon: 'home', end: true },
+    { to: '/app/products', label: 'My Products', icon: 'tag' },
+    { to: '/app/batches/new', label: 'Register Batch', icon: 'plus' },
+    { to: '/app/batches', label: 'Batch Management', icon: 'boxes', end: true },
+    { to: '/app/transfers/outgoing', label: 'Transfer Requests', icon: 'send' },
+    { to: '/app/transfers/history', label: 'Transfer History', icon: 'history' },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
+  ],
+  DISTRIBUTOR: [
+    { to: '/app', label: 'Dashboard', icon: 'home', end: true },
+    { to: '/app/transfers/incoming', label: 'Incoming Requests', icon: 'inbox' },
+    { to: '/app/inventory', label: 'Current Inventory', icon: 'boxes' },
+    { to: '/app/movements', label: 'Product Movement', icon: 'truck' },
+    { to: '/app/transfers/outgoing', label: 'Transfer Management', icon: 'send' },
+    { to: '/app/history', label: 'History', icon: 'history' },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
+  ],
+  RETAILER: [
+    { to: '/app', label: 'Dashboard', icon: 'home', end: true },
+    { to: '/app/transfers/incoming', label: 'Incoming Batches', icon: 'inbox' },
+    { to: '/app/inventory', label: 'Inventory', icon: 'store' },
+    { to: '/app/availability', label: 'Product Availability', icon: 'layers' },
+    { to: '/app/qr-codes', label: 'QR Codes', icon: 'qr' },
+    { to: '/app/history', label: 'History', icon: 'history' },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
+  ],
+  ADMIN: [
+    { to: '/app', label: 'Dashboard', icon: 'chart', end: true },
+    { to: '/app/admin/users', label: 'User Management', icon: 'users' },
+    { to: '/app/admin/products', label: 'Products', icon: 'tag' },
+    { to: '/app/batches', label: 'Batch Monitoring', icon: 'boxes', end: true },
+    { to: '/app/transfers/all', label: 'Transfer Monitoring', icon: 'swap' },
+    { to: '/app/admin/audit-logs', label: 'Audit Logs', icon: 'clipboard' },
+    { to: '/app/admin/integrity', label: 'Integrity Monitoring', icon: 'shieldCheck' },
+    { to: '/app/profile', label: 'Profile', icon: 'user' },
+  ],
+};
