@@ -11,10 +11,7 @@ const audit = require('./audit.service');
 
 // Pre-computed hash used to equalise response time when the email does not exist
 // (mitigates user-enumeration through timing differences).
-const DUMMY_HASH = bcrypt.hashSync(
-  'farmchain-timing-equaliser',
-  config.bcryptSaltRounds
-);
+const DUMMY_HASH = bcrypt.hashSync('farmchain-timing-equaliser', 4);
 
 function hashPassword(plain) {
   return bcrypt.hash(plain, config.bcryptSaltRounds);
