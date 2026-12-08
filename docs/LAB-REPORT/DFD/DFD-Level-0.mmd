@@ -1,0 +1,20 @@
+%% FarmChain Trace - DFD Level 0 (Context Diagram). Yourdon/DeMarco notation:
+%% rectangle = external entity, circle = process. Flows from Lab Final 9.5.1.2.
+flowchart LR
+  classDef ext fill:#fff,stroke:#000,stroke-width:1.5px
+  F[Farmer]:::ext
+  DI[Distributor]:::ext
+  R[Retailer]:::ext
+  C[Consumer]:::ext
+  A[Administrator]:::ext
+  P0(("0<br/>FarmChain Trace<br/>System"))
+  F -- "Registration, login, product details,<br/>batch details, transfer requests" --> P0
+  P0 -- "Account status, product confirmation,<br/>batch information, transfer status" --> F
+  DI -- "Login, transfer responses,<br/>movement records, onward transfer requests" --> P0
+  P0 -- "Incoming transfers, batch history,<br/>transfer status" --> DI
+  R -- "Login, transfer responses,<br/>availability updates, QR requests" --> P0
+  P0 -- "Batch information, QR code,<br/>custody history" --> R
+  C -- "QR scan / trace code,<br/>verification request" --> P0
+  P0 -- "Product origin, batch details,<br/>custody history, verification result" --> C
+  A -- "Login, user management requests,<br/>integrity check requests" --> P0
+  P0 -- "User records, audit logs,<br/>integrity reports, dashboard statistics" --> A

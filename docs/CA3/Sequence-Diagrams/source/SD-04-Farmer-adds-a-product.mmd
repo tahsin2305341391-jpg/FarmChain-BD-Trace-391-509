@@ -1,0 +1,29 @@
+%% FarmChain Trace - SD 04 Farmer-adds-a-product
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Farmer
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as product.service
+  participant DB as PostgreSQL
+  U->>C: Add product in My Products
+  C->>+R: POST /api/products (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(FARMER) + validate(input)
+  R->>+K: products.create
+  K->>+S: create(user, input, ip)
+  S->>DB: INSERT products (farmer_id = user.id)
+  alt Same name and variety already in catalogue
+    DB-->>S: unique violation (23505)
+    S-->>K: errorHandler maps to 409 Conflict
+  else Saved
+    S->>DB: INSERT audit_logs PRODUCT_CREATED
+    S-->>-K: product
+  end
+  K-->>-R: 201 Created
+  R-->>-C: product JSON
+  C-->>U: Product listed as Active

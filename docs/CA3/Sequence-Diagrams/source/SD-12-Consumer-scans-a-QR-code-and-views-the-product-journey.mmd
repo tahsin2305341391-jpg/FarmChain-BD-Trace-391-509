@@ -1,0 +1,38 @@
+%% FarmChain Trace - SD 12 Consumer-scans-a-QR-code-and-views-the-product-journey
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Consumer
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as public.service
+  participant I as integrity.service
+  participant DB as PostgreSQL
+  U->>C: Scan QR with camera, upload image, or type code (/scan)
+  C->>C: html5-qrcode decodes trace URL
+  C->>+R: GET /api/public/trace/:traceId (no login)
+  R->>R: publicLimiter (60 / min) + validate(traceId)
+  R->>+K: publicApi.trace
+  K->>+S: getTrace(traceId)
+  S->>DB: SELECT batch by public_trace_id
+  alt Unknown or malformed code
+    S-->>K: 404 "No product was found for this traceability code."
+  else Found
+    par
+      S->>DB: SELECT timeline events
+    and
+      S->>+I: verifyBatch(batchId, source PUBLIC)
+      I->>DB: SELECT batch + all custody events
+      I->>I: recompute SHA-256, check sequence, links, head hash and count
+      opt Result FAIL and no PUBLIC FAIL stored in last 10 min
+        I->>DB: INSERT integrity_checks (FAIL)
+      end
+      I-->>-S: PASS / FAIL + issues
+    end
+    S->>S: build public view (no emails, phones or internal IDs)
+    S-->>-K: product, farmer, current holder, timeline, verification
+  end
+  K-->>-R: JSON
+  R-->>-C: response
+  C-->>U: Trace page with journey and Verified / Integrity check failed badge

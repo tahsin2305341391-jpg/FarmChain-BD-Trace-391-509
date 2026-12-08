@@ -1,0 +1,23 @@
+%% PROPOSED / FUTURE WORK - NOT IMPLEMENTED. FarmChain Trace AI anomaly-detection pipeline (Lab Final 9.5.3).
+flowchart LR
+  classDef prop fill:#fff8e1,stroke:#b8860b,stroke-dasharray: 5 3
+  classDef exist fill:#e8f5e9,stroke:#2e7d32
+  DB[("Existing PostgreSQL<br/>(read-only access)")]:::exist
+  S1["1 Data Collection<br/>batches, transfers, movements,<br/>events, timestamps"]:::prop
+  S2["2 Preprocessing<br/>dedupe, missing values,<br/>normalise, validate"]:::prop
+  S3["3 Feature Extraction<br/>transfer frequency, quantity change,<br/>time gaps, rejections"]:::prop
+  S4["4 Isolation Forest model<br/>(scikit-learn, unsupervised)"]:::prop
+  S5{"5 Score >= threshold?"}:::prop
+  N["Normal activity"]:::prop
+  S6["6 Risk Classification<br/>Low / Medium / High"]:::prop
+  ST[("Proposed Alert &<br/>Risk Score Store")]:::prop
+  S7["7 Admin Notification"]:::prop
+  S8{"8 Admin Review"}:::prop
+  Y["Confirmed suspicious<br/>(investigate)"]:::prop
+  L["Legitimate<br/>(false positive)"]:::prop
+  ADM["Existing Admin Dashboard"]:::exist
+  DB --> S1 --> S2 --> S3 --> S4 --> S5
+  S5 -- No --> N
+  S5 -- Yes --> S6 --> ST --> S7 --> ADM --> S8
+  S8 --> Y
+  S8 --> L

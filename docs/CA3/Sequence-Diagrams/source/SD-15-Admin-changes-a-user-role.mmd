@@ -1,0 +1,36 @@
+%% FarmChain Trace - SD 15 Admin-changes-a-user-role
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Administrator
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as user.service
+  participant DB as PostgreSQL
+  U->>C: Choose a new role
+  C->>+R: PATCH /api/admin/users/:id/role (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(ADMIN) + validate(input)
+  R->>+K: admin.setUserRole
+  K->>+S: setRole(admin, targetId, role)
+  alt Own account
+    S-->>K: 400 "You cannot change your own role."
+  else Other user
+    S->>DB: BEGIN, then SELECT user FOR UPDATE
+    S->>DB: count batches (farmer or custodian) and transfers linked to user
+    alt User has custody history
+      S-->>K: 409 Conflict
+    else Demoting the last active ADMIN
+      S-->>K: 409 "The last active administrator cannot be demoted."
+    else Allowed
+      S->>DB: UPDATE users SET role
+      S->>DB: INSERT audit_logs USER_ROLE_CHANGED, then COMMIT
+      S-->>-K: user
+    end
+  end
+  K-->>-R: 200 / error
+  R-->>-C: JSON
+  C-->>U: Updated role or error toast

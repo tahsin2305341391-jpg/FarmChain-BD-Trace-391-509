@@ -1,0 +1,34 @@
+%% FarmChain Trace - SD 10 Retailer-updates-product-availability
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Retailer
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as batch.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  U->>C: Update availability and quantity
+  C->>+R: PATCH /api/batches/:id/availability (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(RETAILER) + validate(input)
+  R->>+K: batches.updateAvailability
+  K->>+S: updateAvailability(user, id, {availabilityStatus, availableQuantity})
+  S->>DB: BEGIN, then SELECT batch FOR UPDATE
+  alt Not custodian / not WITH_RETAILER / quantity > batch quantity / 0 without OUT_OF_STOCK
+    S->>DB: ROLLBACK
+    S-->>K: 403 / 409 / 422
+  else Valid
+    S->>DB: UPDATE batches SET availability_status, available_quantity
+    S->>+H: appendEvent(AVAILABILITY_UPDATED)
+    H->>DB: INSERT custody_events + UPDATE chain head
+    H-->>-S: event
+    S->>DB: INSERT audit_logs, then COMMIT
+    S-->>-K: batch
+  end
+  K-->>-R: 200 OK
+  R-->>-C: JSON
+  C-->>U: Availability board updated

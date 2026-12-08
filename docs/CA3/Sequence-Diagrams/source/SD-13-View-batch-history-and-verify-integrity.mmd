@@ -1,0 +1,38 @@
+%% FarmChain Trace - SD 13 View-batch-history-and-verify-integrity
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Signed-in user
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as batch.service
+  participant I as integrity.service
+  participant DB as PostgreSQL
+  U->>C: Open batch detail page
+  C->>+R: GET /api/batches/:id/events (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(any role) + validate(input)
+  R->>+K: batches.timeline
+  K->>+S: getTimeline(user, id)
+  S->>DB: SELECT batch, then check user may access it (owner, custodian, past handler or ADMIN)
+  alt No access
+    S-->>K: 404 Batch not found
+  else Allowed
+    S->>DB: SELECT custody_events ORDER BY sequence_no
+    S-->>-K: timeline
+  end
+  K-->>-R: 200 OK
+  R-->>-C: timeline
+  U->>C: Click "Verify integrity"
+  C->>+R: GET /api/batches/:id/verify
+  R->>+K: batches.verify
+  K->>+I: verifyBatch(id, source USER, userId)
+  I->>DB: SELECT events, then recompute hashes
+  I->>DB: INSERT integrity_checks (PASS or FAIL)
+  I-->>-K: result + issues
+  K-->>-R: 200 OK
+  R-->>-C: result
+  C-->>U: PASS with events checked, or FAIL with issue list

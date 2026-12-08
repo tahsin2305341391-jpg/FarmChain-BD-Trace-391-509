@@ -1,0 +1,24 @@
+%% FarmChain Trace - AD-12 Scan QR / View Public Trace (UC-14, UC-15)
+%% UML activity diagram. Start = filled circle, end = framed circle,
+%% actions = rounded rectangles, decisions = diamonds with Yes/No guards.
+flowchart TD
+  classDef act fill:#ffffff,stroke:#333,stroke-width:1px,color:#111
+  classDef dec fill:#fffbe6,stroke:#333,stroke-width:1px,color:#111
+  classDef bad fill:#fdecea,stroke:#a33,stroke-width:1px,color:#111
+  classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px,color:#111
+  START@{ shape: f-circ, label: " " }
+  END@{ shape: dbl-circ, label: " " }
+  style START fill:#000,stroke:#000
+  A1("Scan QR Code"):::act
+  A2("Open Trace URL"):::act
+  D1{"Batch found?"}:::dec
+  F1("Scan Again"):::act
+  A3("Check Hash Integrity"):::act
+  D2{"Hash valid?"}:::dec
+  X1("Show Warning"):::bad
+  OK("Show Verified Trace"):::ok
+  START --> A1 --> A2 --> D1
+  D1 -- No --> F1 --> A2
+  D1 -- Yes --> A3 --> D2
+  D2 -- No --> X1 --> END
+  D2 -- Yes --> OK --> END

@@ -1,0 +1,34 @@
+%% FarmChain Trace - SD 02 Login-and-session-restore
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Registered user
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as auth.service
+  participant DB as PostgreSQL
+  U->>C: Enter email and password
+  C->>+R: POST /api/auth/login
+  R->>R: loginLimiter (10 failed / 15 min / IP + email) + validate(login)
+  R->>+K: auth.login
+  K->>+S: login(credentials, ip)
+  S->>DB: SELECT user + password_hash by email
+  S->>S: bcrypt.compare (dummy hash when email unknown - equal timing)
+  alt Invalid email or password
+    S->>DB: INSERT audit_logs LOGIN_FAILED
+    S-->>K: 401 "Invalid email or password."
+  else Account PENDING or SUSPENDED
+    S-->>K: 403 Forbidden
+  else Valid and ACTIVE
+    S->>DB: UPDATE users.last_login_at
+    S->>DB: INSERT audit_logs LOGIN_SUCCESS
+    S-->>-K: user + JWT
+  end
+  K-->>-R: JSON
+  R-->>-C: response
+  C->>C: AuthContext stores token, redirects to /app
+  Note over U,C: Session restore on page reload
+  C->>+R: GET /api/auth/me (Bearer JWT)
+  R->>R: authenticate
+  R-->>-C: current user (or 401 -> clear session, go to /login)

@@ -1,0 +1,62 @@
+%% FarmChain Trace - DFD Level 1. Processes 1.0-7.0 and data stores D1-D8 from Lab Final 9.5.2.
+%% Note: every process (1.0-7.0) appends to D8 Audit Logs; drawn once from 1.0 to keep the diagram readable.
+%% Data stores map 1:1 to the PostgreSQL tables in 001_initial_schema.sql. Balanced with Level 0.
+flowchart LR
+  classDef ext fill:#fff,stroke:#000,stroke-width:1.5px
+  classDef proc fill:#f5f5f5,stroke:#000
+  F[Farmer]:::ext
+  DI[Distributor]:::ext
+  R[Retailer]:::ext
+  C[Consumer]:::ext
+  A[Administrator]:::ext
+  P1(("1.0<br/>Authentication,<br/>Account & Dashboard")):::proc
+  P2(("2.0<br/>Product & Batch<br/>Registration")):::proc
+  P3(("3.0<br/>Custody Transfer<br/>Management")):::proc
+  P4(("4.0<br/>Custody History &<br/>Hash-Chain Verification")):::proc
+  P5(("5.0<br/>Movement &<br/>Availability")):::proc
+  P6(("6.0<br/>QR Code &<br/>Public Traceability")):::proc
+  P7(("7.0<br/>Admin Monitoring<br/>& Audit")):::proc
+  D1@{ shape: das, label: "D1 Users" }
+  D2@{ shape: das, label: "D2 Products" }
+  D3@{ shape: das, label: "D3 Batches" }
+  D4@{ shape: das, label: "D4 Custody Transfers" }
+  D5@{ shape: das, label: "D5 Custody Events" }
+  D6@{ shape: das, label: "D6 Product Movements" }
+  D7@{ shape: das, label: "D7 Integrity Checks" }
+  D8@{ shape: das, label: "D8 Audit Logs" }
+  F & DI & R & A -- "Registration, login,<br/>profile data" --> P1
+  P1 -- "Account status,<br/>JWT, dashboard stats" --> F & DI & R & A
+  P1 <-- "user records" --> D1
+  F -- "Product and batch details" --> P2
+  P2 -- "Product confirmation,<br/>batch code" --> F
+  P2 <--> D2
+  P2 <--> D3
+  P2 -- "BATCH_REGISTERED /<br/>BATCH_UPDATED event" --> P4
+  F & DI -- "Transfer request / cancel" --> P3
+  DI & R -- "Accept / reject" --> P3
+  P3 -- "Transfer status,<br/>incoming transfers" --> F & DI & R
+  P3 <--> D4
+  P3 -- "custodian + stage update" --> D3
+  P3 -- "TRANSFER_* event" --> P4
+  DI -- "Movement records" --> P5
+  R -- "Availability updates" --> P5
+  P5 --> D6
+  P5 -- "availability" --> D3
+  P5 -- "MOVEMENT / AVAILABILITY event" --> P4
+  P4 <-- "hash-linked events" --> D5
+  P4 -- "head hash, event count" --> D3
+  P4 -- "verification result" --> D7
+  P4 -- "Custody history,<br/>verification result" --> F & DI & R
+  R -- "QR request" --> P6
+  P6 -- "QR code (PNG/SVG)" --> R
+  C -- "QR scan / trace code" --> P6
+  P6 -- "Origin, journey,<br/>integrity result" --> C
+  P6 -- "read batch" --> D3
+  P6 -- "public verify" --> P4
+  A -- "User management,<br/>verify-all, audit queries" --> P7
+  P7 -- "User records, audit logs,<br/>integrity reports" --> A
+  P7 <--> D1
+  P7 -- "read" --> D8
+  P7 -- "read" --> D7
+  P7 -- "verify all" --> P4
+  P1 -- "audit entries (all processes)" --> D8

@@ -1,0 +1,144 @@
+%% FarmChain Trace - Domain Class Diagram (8 classes). Attributes from 001_initial_schema.sql,
+%% operations from the matching service modules. Mirrors the approved diagram in the Lab Final (Section 9.8).
+classDiagram
+  direction TB
+  class User {
+    -id : UUID
+    -fullName : String(100)
+    -email : String(255) unique
+    -passwordHash : String bcrypt
+    -role : UserRole
+    -organizationName : String(150) [0..1]
+    -phone : String(20) [0..1]
+    -location : String(200) [0..1]
+    -status : AccountStatus = ACTIVE
+    -lastLoginAt : DateTime [0..1]
+    -createdAt : DateTime
+    -updatedAt : DateTime
+    +register(input, ip) user_token
+    +login(email, password) user_token
+    +updateProfile(input) User
+    +changePassword(current, next) void
+    +setStatus(status) User
+    +setRole(role) User
+  }
+  class Product {
+    -id : UUID
+    -name : String(120)
+    -category : String(60)
+    -variety : String(80) [0..1]
+    -description : Text [0..1]
+    -isActive : Boolean = true
+    -createdAt : DateTime
+    -updatedAt : DateTime
+    +create(input) Product
+    +update(input) Product
+    +setActive(isActive) Product
+  }
+  class Batch {
+    -id : UUID
+    -batchCode : String(32) unique
+    -publicTraceId : String(32) unique
+    -productName : String(120)
+    -category : String(60)
+    -variety : String(80) [0..1]
+    -quantity : Decimal(12,2) gt 0
+    -unit : BatchUnit
+    -harvestDate : Date not future
+    -originFarm : String(150)
+    -originLocation : String(200)
+    -notes : Text [0..1]
+    -status : BatchStatus = AT_FARM
+    -availabilityStatus : AvailabilityStatus [0..1]
+    -availableQuantity : Decimal [0..1]
+    -qrGeneratedAt : DateTime [0..1]
+    -eventCount : Integer = 0
+    -chainHeadHash : Char(64) [0..1]
+    -createdAt : DateTime
+    -updatedAt : DateTime
+    +create(input) Batch
+    +update(input) Batch
+    +recordMovement(input) ProductMovement
+    +updateAvailability(input) Batch
+    +generateQr() QrCode
+    +getTimeline() CustodyEvent[]
+  }
+  class CustodyTransfer {
+    -id : UUID
+    -status : TransferStatus = PENDING
+    -note : String(500) [0..1]
+    -responseNote : String(500) [0..1]
+    -createdAt : DateTime
+    -respondedAt : DateTime [0..1]
+    +create(batchId, toUserId, note) CustodyTransfer
+    +accept(note) CustodyTransfer
+    +reject(reason) CustodyTransfer
+    +cancel(reason) CustodyTransfer
+  }
+  class CustodyEvent {
+    <<append-only>>
+    -id : BigInt
+    -sequenceNo : Integer gte 1
+    -eventType : CustodyEventType
+    -eventData : JSON
+    -eventTimestamp : DateTime(3)
+    -previousHash : Char(64)
+    -eventHash : Char(64) unique
+    -recordedAt : DateTime
+    +appendEvent(batch, data) CustodyEvent
+    +computeEventHash() Char64
+    +verifyChain(batch) VerificationResult
+  }
+  class ProductMovement {
+    -id : UUID
+    -movementType : MovementType
+    -location : String(200)
+    -note : String(500) [0..1]
+    -recordedAt : DateTime
+    +listByBatch(batchId) ProductMovement[]
+  }
+  class IntegrityCheck {
+    -id : BigInt
+    -result : PASS or FAIL
+    -eventsChecked : Integer
+    -issues : JSON
+    -source : ADMIN or USER or PUBLIC
+    -checkedAt : DateTime
+    +verifyBatch(batchId, source) Result
+    +verifyAll() Summary
+    +listChecks(filters) Page
+  }
+  class AuditLog {
+    -id : BigInt
+    -action : String(60)
+    -entityType : String(40) [0..1]
+    -entityId : String(64) [0..1]
+    -details : JSON
+    -ipAddress : String(64) [0..1]
+    -createdAt : DateTime
+    +record(entry) void
+    +list(filters) Page
+  }
+  User "1 farmer" --> "0..*" Product : owns
+  Product "1" --> "0..*" Batch : is harvested as
+  User "1 farmer" --> "0..*" Batch : registers
+  User "1 currentCustodian" --> "0..*" Batch : holds
+  User "1 sender" --> "0..*" CustodyTransfer : sends
+  User "1 recipient" --> "0..*" CustodyTransfer : receives
+  Batch "1" --> "0..*" CustodyTransfer : has
+  Batch "1" *-- "1..*" CustodyEvent : hash chain (ordered)
+  User "1 actor" --> "0..*" CustodyEvent : acts in
+  User "0..1 previousCustodian" --> "0..*" CustodyEvent
+  User "0..1 newCustodian" --> "0..*" CustodyEvent
+  CustodyTransfer "0..1" --> "0..*" CustodyEvent : recorded by
+  Batch "1" --> "0..*" ProductMovement : moved in
+  CustodyEvent "1" --> "0..1" ProductMovement : backed by
+  User "1 recordedBy" --> "0..*" ProductMovement
+  Batch "1" --> "0..*" IntegrityCheck : verified by
+  User "0..1 checkedBy" --> "0..*" IntegrityCheck
+  User "0..1 actor" --> "0..*" AuditLog : performs
+  class UserRole { <<enumeration>> FARMER DISTRIBUTOR RETAILER ADMIN }
+  class AccountStatus { <<enumeration>> PENDING ACTIVE SUSPENDED }
+  class BatchStatus { <<enumeration>> AT_FARM WITH_DISTRIBUTOR WITH_RETAILER }
+  class AvailabilityStatus { <<enumeration>> IN_STOCK LOW_STOCK OUT_OF_STOCK }
+  class TransferStatus { <<enumeration>> PENDING ACCEPTED REJECTED CANCELLED }

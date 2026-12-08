@@ -1,0 +1,30 @@
+%% FarmChain Trace - SD 14 Admin-approves-or-suspends-a-user-account
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Administrator
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as user.service
+  participant DB as PostgreSQL
+  U->>C: Click Activate or Suspend
+  C->>+R: PATCH /api/admin/users/:id/status (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(ADMIN) + validate(input)
+  R->>+K: admin.setUserStatus
+  K->>+S: setStatus(admin, targetId, status)
+  alt Target is the admin's own account
+    S-->>K: 400 "You cannot change the status of your own account."
+  else Other user
+    S->>DB: BEGIN, then SELECT user FOR UPDATE
+    S->>DB: UPDATE users SET status (ACTIVE / SUSPENDED)
+    S->>DB: INSERT audit_logs USER_STATUS_CHANGED, then COMMIT
+    S-->>-K: user
+  end
+  K-->>-R: 200 OK
+  R-->>-C: JSON
+  C-->>U: Status badge updated
+  Note over R,DB: A suspended user's next request fails authenticate() at once

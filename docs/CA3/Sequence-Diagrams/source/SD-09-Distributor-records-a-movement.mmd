@@ -1,0 +1,34 @@
+%% FarmChain Trace - SD 09 Distributor-records-a-movement
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Distributor
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as batch.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  U->>C: Record movement (type, location, note)
+  C->>+R: POST /api/batches/:id/movements (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(DISTRIBUTOR) + validate(input)
+  R->>+K: batches.recordMovement
+  K->>+S: recordMovement(user, id, {movementType, location, note})
+  S->>DB: BEGIN, then SELECT batch FOR UPDATE
+  alt Not current custodian or status not WITH_DISTRIBUTOR
+    S->>DB: ROLLBACK
+    S-->>K: 403 / 409
+  else Valid
+    S->>+H: appendEvent(MOVEMENT_RECORDED)
+    H->>DB: INSERT custody_events + UPDATE chain head
+    H-->>-S: event
+    S->>DB: INSERT product_movements (custody_event_id = event.id)
+    S->>DB: INSERT audit_logs, then COMMIT
+    S-->>-K: movement
+  end
+  K-->>-R: 201 Created
+  R-->>-C: JSON
+  C-->>U: Movement added to log

@@ -1,0 +1,566 @@
+{
+ "numTotalTestSuites": 10,
+ "numPassedTestSuites": 10,
+ "numTotalTests": 99,
+ "numPassedTests": 99,
+ "numFailedTests": 0,
+ "startTime": 1796757901928,
+ "success": true,
+ "testResults": [
+  {
+   "name": "tests/workflow.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Role-based authorization › only farmers can create products and batches",
+     "status": "passed",
+     "durationMs": 11
+    },
+    {
+     "title": "Role-based authorization › non-admins cannot reach admin endpoints",
+     "status": "passed",
+     "durationMs": 12
+    },
+    {
+     "title": "Role-based authorization › retailers cannot initiate transfers; farmers cannot accept them",
+     "status": "passed",
+     "durationMs": 7
+    },
+    {
+     "title": "Products & batch registration › farmer creates a product and a batch; genesis custody event is created",
+     "status": "passed",
+     "durationMs": 48
+    },
+    {
+     "title": "Products & batch registration › validates batch input (future harvest date, bad quantity, foreign product)",
+     "status": "passed",
+     "durationMs": 34
+    },
+    {
+     "title": "Products & batch registration › batch retrieval is restricted to participants",
+     "status": "passed",
+     "durationMs": 36
+    },
+    {
+     "title": "Products & batch registration › farmer can correct details before any transfer; the change is hash-chained",
+     "status": "passed",
+     "durationMs": 49
+    },
+    {
+     "title": "Custody transfer workflow › full workflow: request -> reject (custody unchanged) -> request -> accept (custody changes)",
+     "status": "passed",
+     "durationMs": 93
+    },
+    {
+     "title": "Custody transfer workflow › prevents duplicate active transfer requests",
+     "status": "passed",
+     "durationMs": 31
+    },
+    {
+     "title": "Custody transfer workflow › blocks unauthorized transfers (non-custodian, wrong recipient role, self, wrong recipient accepting)",
+     "status": "passed",
+     "durationMs": 50
+    },
+    {
+     "title": "Custody transfer workflow › sender can cancel a pending request; custody is unchanged",
+     "status": "passed",
+     "durationMs": 46
+    },
+    {
+     "title": "Custody transfer workflow › a failure mid-acceptance rolls back the whole transaction (no partial update)",
+     "status": "passed",
+     "durationMs": 46
+    },
+    {
+     "title": "Custody transfer workflow › concurrent acceptances: exactly one succeeds",
+     "status": "passed",
+     "durationMs": 50
+    },
+    {
+     "title": "Custody transfer workflow › concurrent transfer requests: only one pending transfer is created",
+     "status": "passed",
+     "durationMs": 28
+    },
+    {
+     "title": "Custody transfer workflow › transfer listings are scoped to the participant",
+     "status": "passed",
+     "durationMs": 11
+    },
+    {
+     "title": "Distributor movement records › current distributor records movement; others cannot",
+     "status": "passed",
+     "durationMs": 63
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › batch arrives at retailer IN_STOCK with full quantity",
+     "status": "passed",
+     "durationMs": 5
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › retailer manages availability with validation",
+     "status": "passed",
+     "durationMs": 17
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › only the holding retailer can generate the QR code; generation is idempotent",
+     "status": "passed",
+     "durationMs": 3626
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › QR cannot be generated before the batch reaches a retailer",
+     "status": "passed",
+     "durationMs": 20
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › public trace page works without login and exposes no sensitive data",
+     "status": "passed",
+     "durationMs": 7
+    },
+    {
+     "title": "Retailer availability, QR codes and public traceability › unknown or malformed trace codes return 404 / 422",
+     "status": "passed",
+     "durationMs": 6
+    },
+    {
+     "title": "Hash-chain integrity and tampering detection › editing a historical event directly in the DB is detected",
+     "status": "passed",
+     "durationMs": 92
+    },
+    {
+     "title": "Hash-chain integrity and tampering detection › deleting an event or forging the current custodian is detected",
+     "status": "passed",
+     "durationMs": 182
+    },
+    {
+     "title": "Hash-chain integrity and tampering detection › the append-only trigger blocks UPDATE and DELETE of custody events",
+     "status": "passed",
+     "durationMs": 22
+    },
+    {
+     "title": "Hash-chain integrity and tampering detection › admin can verify every batch and sees failures",
+     "status": "passed",
+     "durationMs": 64
+    }
+   ]
+  },
+  {
+   "name": "tests/admin.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Administrator user management › lists and filters users",
+     "status": "passed",
+     "durationMs": 28
+    },
+    {
+     "title": "Administrator user management › activates / suspends accounts but not their own",
+     "status": "passed",
+     "durationMs": 27
+    },
+    {
+     "title": "Administrator user management › changes roles only for users without custody history",
+     "status": "passed",
+     "durationMs": 46
+    },
+    {
+     "title": "Administrator user management › suspended recipients cannot receive transfers",
+     "status": "passed",
+     "durationMs": 46
+    },
+    {
+     "title": "Administrator monitoring › can view all batches, transfers, products and custody history",
+     "status": "passed",
+     "durationMs": 68
+    },
+    {
+     "title": "Administrator monitoring › records system activity in audit logs",
+     "status": "passed",
+     "durationMs": 11
+    },
+    {
+     "title": "Administrator monitoring › dashboard returns role-specific statistics",
+     "status": "passed",
+     "durationMs": 25
+    },
+    {
+     "title": "Administrator monitoring › landing-page stats are public and contain only counts",
+     "status": "passed",
+     "durationMs": 4
+    }
+   ]
+  },
+  {
+   "name": "tests/approval.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Account approval workflow (REQUIRE_ADMIN_APPROVAL=true) › new account is PENDING, gets no token and cannot log in until approved",
+     "status": "passed",
+     "durationMs": 46
+    },
+    {
+     "title": "Audit fixes › unknown API routes return 404 for anonymous and authenticated callers",
+     "status": "passed",
+     "durationMs": 14
+    },
+    {
+     "title": "Audit fixes › repeated public views of a tampered batch store only one FAIL record per window",
+     "status": "passed",
+     "durationMs": 150
+    },
+    {
+     "title": "Audit fixes › the API refuses to start in production without CLIENT_URL",
+     "status": "passed",
+     "durationMs": 33
+    }
+   ]
+  },
+  {
+   "name": "tests/auth.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Registration › registers a farmer and returns a JWT without exposing the password hash",
+     "status": "passed",
+     "durationMs": 18
+    },
+    {
+     "title": "Registration › stores the password as a bcrypt hash, never in plain text",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Registration › rejects a duplicate email (case-insensitive)",
+     "status": "passed",
+     "durationMs": 5
+    },
+    {
+     "title": "Registration › rejects weak passwords and invalid input with field errors",
+     "status": "passed",
+     "durationMs": 4
+    },
+    {
+     "title": "Registration › does not allow self-registration as ADMIN",
+     "status": "passed",
+     "durationMs": 4
+    },
+    {
+     "title": "Registration › ignores unexpected fields such as \"status\" (mass-assignment protection)",
+     "status": "passed",
+     "durationMs": 10
+    },
+    {
+     "title": "Login & JWT authentication › logs in with correct credentials",
+     "status": "passed",
+     "durationMs": 10
+    },
+    {
+     "title": "Login & JWT authentication › rejects a wrong password with a generic message",
+     "status": "passed",
+     "durationMs": 7
+    },
+    {
+     "title": "Login & JWT authentication › rejects an unknown email with the same generic message",
+     "status": "passed",
+     "durationMs": 6
+    },
+    {
+     "title": "Login & JWT authentication › GET /auth/me works with a valid token",
+     "status": "passed",
+     "durationMs": 19
+    },
+    {
+     "title": "Login & JWT authentication › protected endpoints reject missing, malformed and forged tokens",
+     "status": "passed",
+     "durationMs": 8
+    },
+    {
+     "title": "Login & JWT authentication › suspended accounts can no longer log in or use existing tokens",
+     "status": "passed",
+     "durationMs": 31
+    },
+    {
+     "title": "Profile management › updates own profile and changes password",
+     "status": "passed",
+     "durationMs": 33
+    }
+   ]
+  },
+  {
+   "name": "tests/security.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "API Security Tests › UUID validation › rejects malformed product UUID",
+     "status": "passed",
+     "durationMs": 20
+    },
+    {
+     "title": "API Security Tests › UUID validation › rejects SQL injection in UUID parameter",
+     "status": "passed",
+     "durationMs": 10
+    },
+    {
+     "title": "API Security Tests › SQL injection protection › does not authenticate using SQL injection in email",
+     "status": "passed",
+     "durationMs": 4
+    },
+    {
+     "title": "API Security Tests › SQL injection protection › rejects SQL injection in registration email",
+     "status": "passed",
+     "durationMs": 3
+    },
+    {
+     "title": "API Security Tests › Cross-user access protection › prevents one farmer from modifying another farmer product",
+     "status": "passed",
+     "durationMs": 32
+    }
+   ]
+  },
+  {
+   "name": "tests/middleware.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Middleware and error handling › 404 Not Found › returns 404 for an unknown API route",
+     "status": "passed",
+     "durationMs": 12
+    },
+    {
+     "title": "Middleware and error handling › JSON body parsing › rejects malformed JSON with 400",
+     "status": "passed",
+     "durationMs": 6
+    },
+    {
+     "title": "Middleware and error handling › JSON body parsing › rejects a request body larger than 100kb with 413",
+     "status": "passed",
+     "durationMs": 5
+    },
+    {
+     "title": "Middleware and error handling › Authentication › rejects requests without authentication",
+     "status": "passed",
+     "durationMs": 2
+    },
+    {
+     "title": "Middleware and error handling › Authentication › rejects malformed authentication tokens",
+     "status": "passed",
+     "durationMs": 3
+    },
+    {
+     "title": "Middleware and error handling › Validation › returns 422 with field errors for invalid registration",
+     "status": "passed",
+     "durationMs": 4
+    },
+    {
+     "title": "Middleware and error handling › Validation › rejects an invalid product identifier",
+     "status": "passed",
+     "durationMs": 19
+    },
+    {
+     "title": "Middleware and error handling › Security headers › does not expose the Express powered-by header",
+     "status": "passed",
+     "durationMs": 2
+    },
+    {
+     "title": "Middleware and error handling › Security headers › includes Helmet security headers",
+     "status": "passed",
+     "durationMs": 2
+    },
+    {
+     "title": "Middleware and error handling › API response format › returns JSON for the API root",
+     "status": "passed",
+     "durationMs": 2
+    }
+   ]
+  },
+  {
+   "name": "tests/rateLimit.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Rate limiting › Login limiter › allows requests below the login limit",
+     "status": "passed",
+     "durationMs": 14
+    },
+    {
+     "title": "Rate limiting › Registration limiter › allows requests below the registration limit",
+     "status": "passed",
+     "durationMs": 9
+    },
+    {
+     "title": "Rate limiting › Public API limiter › allows public requests below the rate limit",
+     "status": "passed",
+     "durationMs": 6
+    }
+   ]
+  },
+  {
+   "name": "tests/hashChain.unit.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "canonical JSON serialisation › is independent of key insertion order (deterministic)",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "canonical JSON serialisation › serialises dates as ISO strings and omits undefined keys",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "canonical JSON serialisation › rejects non-finite numbers",
+     "status": "passed",
+     "durationMs": 5
+    },
+    {
+     "title": "SHA-256 event hashing › produces a 64-char hex SHA-256 digest",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "SHA-256 event hashing › the same event always yields the same hash; any field change alters it",
+     "status": "passed",
+     "durationMs": 2
+    },
+    {
+     "title": "SHA-256 event hashing › genesis event links to the all-zero hash and each event links to its predecessor",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "hash-chain verification (pure) › an untouched chain passes all checks",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "hash-chain verification (pure) › detects modified event data (HASH_MISMATCH)",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "hash-chain verification (pure) › detects a deleted event (sequence gap, broken link, count mismatch)",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "hash-chain verification (pure) › detects a re-hashed forged event because the next link breaks",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "hash-chain verification (pure) › detects a modified chain head and a forged custodian on the batch record",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "hash-chain verification (pure) › an empty chain fails",
+     "status": "passed",
+     "durationMs": 0
+    }
+   ]
+  },
+  {
+   "name": "tests/format.unit.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Format utilities › toDecimalString › formats numbers to two decimal places",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Format utilities › toDecimalString › handles null and undefined",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Format utilities › toDecimalString › handles empty strings",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Format utilities › toDecimalString › throws error for invalid numbers",
+     "status": "passed",
+     "durationMs": 2
+    },
+    {
+     "title": "Format utilities › cleanString › trims whitespace",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Format utilities › cleanString › returns null for empty values",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Format utilities › clientIp › returns request IP",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Format utilities › clientIp › returns socket IP when request IP is unavailable",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Format utilities › clientIp › returns null when IP is unavailable",
+     "status": "passed",
+     "durationMs": 0
+    }
+   ]
+  },
+  {
+   "name": "tests/pagination.unit.test.js",
+   "status": "passed",
+   "tests": [
+    {
+     "title": "Pagination utility › parsePagination › uses default values when no query is provided",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Pagination utility › parsePagination › parses valid page and limit",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › parsePagination › handles invalid page values safely",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › parsePagination › handles invalid limit values safely",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › parsePagination › caps limit at maximum",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › parsePagination › supports custom limits",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › parsePagination › prevents unsafe offsets",
+     "status": "passed",
+     "durationMs": 1
+    },
+    {
+     "title": "Pagination utility › paginated › returns items and pagination metadata",
+     "status": "passed",
+     "durationMs": 0
+    },
+    {
+     "title": "Pagination utility › paginated › returns at least one page for empty results",
+     "status": "passed",
+     "durationMs": 0
+    }
+   ]
+  }
+ ]
+}

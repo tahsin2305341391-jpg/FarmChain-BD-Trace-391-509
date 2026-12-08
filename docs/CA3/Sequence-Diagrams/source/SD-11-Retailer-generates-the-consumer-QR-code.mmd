@@ -1,0 +1,37 @@
+%% FarmChain Trace - SD 11 Retailer-generates-the-consumer-QR-code
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Retailer
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as batch.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  U->>C: Click Generate QR
+  C->>+R: POST /api/batches/:id/qr (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(RETAILER) + validate(input)
+  R->>+K: batches.generateQr
+  K->>+S: generateQr(user, id)
+  S->>DB: BEGIN, then SELECT batch FOR UPDATE
+  alt Not custodian or not WITH_RETAILER
+    S->>DB: ROLLBACK
+    S-->>K: 403 / 409
+  else First issue (qr_generated_at is null)
+    S->>DB: UPDATE batches SET qr_generated_at
+    S->>+H: appendEvent(QR_GENERATED)
+    H->>DB: INSERT custody_events + UPDATE chain head
+    H-->>-S: event
+    S->>DB: INSERT audit_logs QR_GENERATED, then COMMIT
+  else Already issued
+    S->>DB: COMMIT (no new event - idempotent)
+  end
+  S->>S: qrcode: PNG data URL + SVG for PUBLIC_APP_URL/trace/{publicTraceId}
+  S-->>-K: {traceUrl, png, svg}
+  K-->>-R: 200 OK
+  R-->>-C: JSON
+  C-->>U: QR card (download PNG/SVG, print)

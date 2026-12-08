@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1230" viewBox="0 0 1520 1230" font-family="Arial, Helvetica, sans-serif">
+<defs>
+ <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#222" stroke-width="1.3"/></marker>
+ <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#222" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="330" y="40" width="960" height="1110" fill="#fcfcfc" stroke="#111" stroke-width="1.6"/>
+<text x="810.0" y="66" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">FarmChain Trace</text>
+<ellipse cx="600" cy="120" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="124.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-01 Registration</text>
+<ellipse cx="600" cy="177" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="181.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-02 Log In</text>
+<ellipse cx="600" cy="234" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="238.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-03 Manage Profile</text>
+<ellipse cx="600" cy="291" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="295.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-04 Manage Product Catalogue</text>
+<ellipse cx="600" cy="348" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="352.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-05 Register Product Batch</text>
+<ellipse cx="600" cy="405" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="409.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-06 Correct Batch Details</text>
+<ellipse cx="600" cy="462" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="466.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-07 View / Search Batches</text>
+<ellipse cx="600" cy="519" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="523.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-08 Request Custody Transfer</text>
+<ellipse cx="600" cy="576" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="580.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-10 Cancel Pending Transfer</text>
+<ellipse cx="600" cy="633" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="637.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-09 Accept / Reject Transfer</text>
+<ellipse cx="600" cy="690" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="694.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-11 Record Product Movement</text>
+<ellipse cx="600" cy="747" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="751.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-12 Manage Product Availability</text>
+<ellipse cx="600" cy="804" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="808.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-13 Generate QR Code</text>
+<ellipse cx="600" cy="861" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="865.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-14 Scan QR / Public Trace</text>
+<ellipse cx="600" cy="918" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="922.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-15 View Custody History</text>
+<ellipse cx="600" cy="975" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="979.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-16 Verify Hash-Chain Integrity</text>
+<ellipse cx="600" cy="1032" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="1036.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-17 Manage Users and Roles</text>
+<ellipse cx="600" cy="1089" rx="135.0" ry="22.0" fill="#eef4fb" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="600" y="1093.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">UC-18 Monitor Audit and Activity</text>
+<ellipse cx="1095" cy="120" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="124.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Validate Account Details</text>
+<ellipse cx="1095" cy="177" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="181.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Verify Credentials</text>
+<ellipse cx="1095" cy="234" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="238.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Change Password</text>
+<ellipse cx="1095" cy="338" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="342.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Generate Batch Code &amp; Trace ID</text>
+<ellipse cx="1095" cy="501" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="505.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Check Eligible Recipient</text>
+<ellipse cx="1095" cy="624.5" rx="115.0" ry="22.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="629.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Append Hash-Linked Event</text>
+<ellipse cx="1095" cy="1032" rx="115.0" ry="20.0" fill="#f4f4f4" stroke="#2b4c7e" stroke-width="1.2"/>
+<text x="1095" y="1036.5" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111">Approve Pending Account</text>
+<line x1="735.0" y1="120.0" x2="980.0" y2="120.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="857.5" y="116.0" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="735.0" y1="177.0" x2="980.0" y2="177.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="857.5" y="173.0" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="980.0" y1="234.0" x2="735.0" y2="234.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="857.5" y="230.0" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«extend»</text>
+<line x1="734.0" y1="345.3" x2="980.8" y2="340.3" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="857.3712955193939" y="338.80057988849705" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="731.8" y1="514.2" x2="982.4" y2="505.1" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="919.7656265668334" y="503.37215903393337" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="637.8" y1="369.1" x2="1057.7" y2="603.7" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="721.7950881618069" y="411.0330138924033" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="646.6" y1="425.6" x2="1049.4" y2="604.3" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="727.1432700901412" y="456.37969249451714" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="682.0" y1="536.5" x2="1018.2" y2="608.1" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="749.2362040254104" y="545.8069081306683" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="715.7" y1="587.3" x2="992.6" y2="614.5" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="771.0873461312126" y="587.763103610836" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="734.3" y1="630.7" x2="980.5" y2="626.5" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="783.4974726068463" y="624.8490332986703" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="704.8" y1="676.1" x2="1000.4" y2="637.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="763.9256123992653" y="663.3088331067639" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="674.2" y1="728.6" x2="1024.7" y2="641.9" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="744.3302008812836" y="706.2819199839247" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="655.3" y1="783.9" x2="1041.3" y2="644.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="732.5380762247086" y="750.9382127629592" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<line x1="980.0" y1="1032.0" x2="735.0" y2="1032.0" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="857.5" y="1028.0" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«extend»</text>
+<path d="M681.0,878.6 C751.0,888.6 794.2,899.2 724.2,909.2" fill="none" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="798.2" y="897.9000000000001" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<path d="M681.0,878.6 C796.0,888.6 839.2,956.2 724.2,966.2" fill="none" stroke="#222" stroke-width="1.1" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="834.2" y="926.4000000000001" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«include»</text>
+<circle cx="235" cy="212" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="235.0" y1="223.0" x2="235.0" y2="255.0" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="235.0" x2="253.0" y2="235.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="255.0" x2="221.0" y2="280.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="255.0" x2="249.0" y2="280.0" stroke="#222" stroke-width="1.6"/>
+<text x="235" y="300" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Farmer</text>
+<circle cx="235" cy="482" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="235.0" y1="493.0" x2="235.0" y2="525.0" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="505.0" x2="253.0" y2="505.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="525.0" x2="221.0" y2="550.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="525.0" x2="249.0" y2="550.0" stroke="#222" stroke-width="1.6"/>
+<text x="235" y="570" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Distributor</text>
+<circle cx="235" cy="722" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="235.0" y1="733.0" x2="235.0" y2="765.0" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="745.0" x2="253.0" y2="745.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="765.0" x2="221.0" y2="790.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="765.0" x2="249.0" y2="790.0" stroke="#222" stroke-width="1.6"/>
+<text x="235" y="810" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Retailer</text>
+<circle cx="235" cy="972" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="235.0" y1="983.0" x2="235.0" y2="1015.0" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="995.0" x2="253.0" y2="995.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="1015.0" x2="221.0" y2="1040.0" stroke="#222" stroke-width="1.6"/>
+<line x1="235.0" y1="1015.0" x2="249.0" y2="1040.0" stroke="#222" stroke-width="1.6"/>
+<text x="235" y="1060" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Administrator</text>
+<circle cx="70" cy="602" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="70.0" y1="613.0" x2="70.0" y2="645.0" stroke="#222" stroke-width="1.6"/>
+<line x1="52.0" y1="625.0" x2="88.0" y2="625.0" stroke="#222" stroke-width="1.6"/>
+<line x1="70.0" y1="645.0" x2="56.0" y2="670.0" stroke="#222" stroke-width="1.6"/>
+<line x1="70.0" y1="645.0" x2="84.0" y2="670.0" stroke="#222" stroke-width="1.6"/>
+<text x="70" y="690" font-size="13" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111">Registered User</text>
+<text x="70" y="705" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">{abstract}</text>
+<circle cx="1420" cy="833" r="11" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="1420.0" y1="844.0" x2="1420.0" y2="876.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1402.0" y1="856.0" x2="1438.0" y2="856.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1420.0" y1="876.0" x2="1406.0" y2="901.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1420.0" y1="876.0" x2="1434.0" y2="901.0" stroke="#222" stroke-width="1.6"/>
+<text x="1420" y="921" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Consumer</text>
+<line x1="257.0" y1="240.0" x2="465.0" y2="120.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="240.0" x2="465.0" y2="291.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="240.0" x2="465.0" y2="348.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="240.0" x2="465.0" y2="405.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="240.0" x2="465.0" y2="519.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="240.0" x2="465.0" y2="576.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="510.0" x2="465.0" y2="120.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="510.0" x2="465.0" y2="519.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="510.0" x2="465.0" y2="576.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="510.0" x2="465.0" y2="633.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="510.0" x2="465.0" y2="690.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="750.0" x2="465.0" y2="120.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="750.0" x2="465.0" y2="633.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="750.0" x2="465.0" y2="747.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="750.0" x2="465.0" y2="804.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="1000.0" x2="465.0" y2="291.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="1000.0" x2="465.0" y2="1032.0" stroke="#222" stroke-width="1.1"/>
+<line x1="257.0" y1="1000.0" x2="465.0" y2="1089.0" stroke="#222" stroke-width="1.1"/>
+<path d="M90,630 C190,630 355.0,177 465.0,177.0" fill="none" stroke="#222" stroke-width="1.1"/>
+<path d="M90,630 C190,630 355.0,234 465.0,234.0" fill="none" stroke="#222" stroke-width="1.1"/>
+<path d="M90,630 C190,630 355.0,462 465.0,462.0" fill="none" stroke="#222" stroke-width="1.1"/>
+<path d="M90,630 C190,630 355.0,918 465.0,918.0" fill="none" stroke="#222" stroke-width="1.1"/>
+<path d="M90,630 C190,630 355.0,975 465.0,975.0" fill="none" stroke="#222" stroke-width="1.1"/>
+<line x1="1398.0" y1="861.0" x2="735.0" y2="861.0" stroke="#222" stroke-width="1.1"/>
+<line x1="219.0" y1="262.0" x2="88.0" y2="630.0" stroke="#222" stroke-width="1.1" marker-end="url(#tri)"/>
+<line x1="219.0" y1="532.0" x2="88.0" y2="630.0" stroke="#222" stroke-width="1.1" marker-end="url(#tri)"/>
+<line x1="219.0" y1="772.0" x2="88.0" y2="665.0" stroke="#222" stroke-width="1.1" marker-end="url(#tri)"/>
+<line x1="219.0" y1="1022.0" x2="88.0" y2="665.0" stroke="#222" stroke-width="1.1" marker-end="url(#tri)"/>
+<text x="342" y="1180" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Solid line = association · dashed «include»/«extend» = dependency · hollow triangle = generalization. Administrator accounts are created by the create-admin script, not by UC-01.</text>
+<text x="342" y="1196" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">«extend» Approve Pending Account applies only when REQUIRE_ADMIN_APPROVAL=true. Consumer needs no account.</text>
+</svg>

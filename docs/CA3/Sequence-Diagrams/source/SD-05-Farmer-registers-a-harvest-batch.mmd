@@ -1,0 +1,38 @@
+%% FarmChain Trace - SD 05 Farmer-registers-a-harvest-batch
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Farmer
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as batch.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  U->>C: Submit Register Batch form
+  C->>+R: POST /api/batches (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(FARMER) + validate(input)
+  R->>+K: batches.create
+  K->>+S: create(user, input, ip)
+  S->>DB: SELECT product
+  alt Product not the farmer's, or inactive, or harvest date in future
+    S-->>K: 422 Unprocessable
+  else Valid
+    S->>DB: BEGIN
+    S->>DB: INSERT batches (batch_code FCT-YYYY-NNNNNN, random public_trace_id, status AT_FARM)
+    S->>DB: SELECT batch FOR UPDATE
+    S->>+H: appendEvent(BATCH_REGISTERED)
+    H->>H: previous_hash = 64 x "0" (genesis), then event_hash = SHA-256(canonical JSON)
+    H->>DB: INSERT custody_events (sequence_no 1)
+    H->>DB: UPDATE batches SET event_count, chain_head_hash
+    H-->>-S: event
+    S->>DB: INSERT audit_logs BATCH_REGISTERED
+    S->>DB: COMMIT
+    S-->>-K: batch
+  end
+  K-->>-R: 201 Created
+  R-->>-C: batch JSON
+  C-->>U: Batch detail page

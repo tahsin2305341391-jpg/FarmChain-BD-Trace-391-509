@@ -1,0 +1,67 @@
+[
+ {
+  "id": "AD-01",
+  "title": "Registration",
+  "uc": "UC-01"
+ },
+ {
+  "id": "AD-02",
+  "title": "Log In",
+  "uc": "UC-02"
+ },
+ {
+  "id": "AD-03",
+  "title": "Manage Profile",
+  "uc": "UC-03"
+ },
+ {
+  "id": "AD-04",
+  "title": "Manage Product Catalogue",
+  "uc": "UC-04"
+ },
+ {
+  "id": "AD-05",
+  "title": "Register Product Batch",
+  "uc": "UC-05"
+ },
+ {
+  "id": "AD-06",
+  "title": "View / Search Batches",
+  "uc": "UC-07"
+ },
+ {
+  "id": "AD-07",
+  "title": "Request Custody Transfer",
+  "uc": "UC-08"
+ },
+ {
+  "id": "AD-08",
+  "title": "Accept / Reject Transfer",
+  "uc": "UC-09"
+ },
+ {
+  "id": "AD-09",
+  "title": "Record Product Movement",
+  "uc": "UC-11"
+ },
+ {
+  "id": "AD-10",
+  "title": "Manage Product Availability",
+  "uc": "UC-12"
+ },
+ {
+  "id": "AD-11",
+  "title": "Generate QR Code",
+  "uc": "UC-13"
+ },
+ {
+  "id": "AD-12",
+  "title": "Scan QR / View Public Trace",
+  "uc": "UC-14, UC-15"
+ },
+ {
+  "id": "AD-13",
+  "title": "Manage Users and Verify Integrity",
+  "uc": "UC-17, UC-16, UC-18"
+ }
+]

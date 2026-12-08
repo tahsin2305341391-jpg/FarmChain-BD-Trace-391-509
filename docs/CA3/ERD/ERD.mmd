@@ -1,0 +1,127 @@
+%% FarmChain Trace - ERD (PostgreSQL). Source: server/src/db/migrations/001_initial_schema.sql
+%% 8 tables, 18 foreign keys (17 one-to-many + 1 one-to-one). Crow's foot notation.
+erDiagram
+  users ||--o{ products : "owns (farmer_id)"
+  products ||--o{ batches : "is harvested as (product_id)"
+  users ||--o{ batches : "registers (farmer_id)"
+  users ||--o{ batches : "holds custody of (current_custodian_id)"
+  batches ||--o{ custody_transfers : "has transfers (batch_id)"
+  users ||--o{ custody_transfers : "sends (from_user_id)"
+  users ||--o{ custody_transfers : "receives (to_user_id)"
+  batches ||--o{ custody_events : "has hash chain of (batch_id)"
+  users ||--o{ custody_events : "acts in (actor_id)"
+  users |o--o{ custody_events : "previous custodian in"
+  users |o--o{ custody_events : "new custodian in"
+  custody_transfers |o--o{ custody_events : "is logged as (transfer_id)"
+  batches ||--o{ product_movements : "has movements (batch_id)"
+  custody_events ||--o| product_movements : "anchors (custody_event_id UNIQUE)"
+  users ||--o{ product_movements : "records (recorded_by)"
+  batches ||--o{ integrity_checks : "is verified by (batch_id)"
+  users |o--o{ integrity_checks : "runs (checked_by)"
+  users |o--o{ audit_logs : "performs (actor_id)"
+  users {
+    UUID id PK
+    VARCHAR full_name "NN"
+    VARCHAR email UK "NN"
+    VARCHAR password_hash "NN"
+    user_role role "NN"
+    VARCHAR organization_name
+    VARCHAR phone
+    VARCHAR location
+    account_status status "NN"
+    TIMESTAMPTZ last_login_at
+    TIMESTAMPTZ created_at "NN"
+    TIMESTAMPTZ updated_at "NN"
+  }
+  products {
+    UUID id PK
+    UUID farmer_id FK "NN, UK1"
+    VARCHAR name "NN, UK1"
+    VARCHAR category "NN"
+    VARCHAR variety "UK1"
+    TEXT description
+    BOOLEAN is_active "NN"
+    TIMESTAMPTZ created_at "NN"
+    TIMESTAMPTZ updated_at "NN"
+  }
+  batches {
+    UUID id PK
+    VARCHAR batch_code UK "NN"
+    VARCHAR public_trace_id UK "NN"
+    UUID product_id FK "NN"
+    UUID farmer_id FK "NN"
+    UUID current_custodian_id FK "NN"
+    VARCHAR product_name "NN"
+    VARCHAR category "NN"
+    VARCHAR variety
+    NUMERIC quantity "NN"
+    batch_unit unit "NN"
+    DATE harvest_date "NN"
+    VARCHAR origin_farm "NN"
+    VARCHAR origin_location "NN"
+    TEXT notes
+    batch_status status "NN"
+    availability_status availability_status
+    NUMERIC available_quantity
+    TIMESTAMPTZ qr_generated_at
+    INTEGER event_count "NN"
+    CHAR chain_head_hash
+    TIMESTAMPTZ created_at "NN"
+    TIMESTAMPTZ updated_at "NN"
+  }
+  custody_transfers {
+    UUID id PK
+    UUID batch_id FK "NN"
+    UUID from_user_id FK "NN"
+    UUID to_user_id FK "NN"
+    transfer_status status "NN"
+    VARCHAR note
+    VARCHAR response_note
+    TIMESTAMPTZ created_at "NN"
+    TIMESTAMPTZ responded_at
+  }
+  custody_events {
+    BIGSERIAL id PK
+    UUID batch_id FK "NN, UK1"
+    INTEGER sequence_no "NN, UK1"
+    custody_event_type event_type "NN"
+    UUID actor_id FK "NN"
+    UUID previous_custodian_id FK
+    UUID new_custodian_id FK
+    UUID transfer_id FK
+    JSONB event_data "NN"
+    TIMESTAMPTZ event_timestamp "NN"
+    CHAR previous_hash "NN"
+    CHAR event_hash UK "NN"
+    TIMESTAMPTZ recorded_at "NN"
+  }
+  product_movements {
+    UUID id PK
+    UUID batch_id FK "NN"
+    BIGINT custody_event_id FK "NN, UK"
+    UUID recorded_by FK "NN"
+    movement_type movement_type "NN"
+    VARCHAR location "NN"
+    VARCHAR note
+    TIMESTAMPTZ recorded_at "NN"
+  }
+  integrity_checks {
+    BIGSERIAL id PK
+    UUID batch_id FK "NN"
+    VARCHAR result "NN"
+    INTEGER events_checked "NN"
+    JSONB issues "NN"
+    VARCHAR source "NN"
+    UUID checked_by FK
+    TIMESTAMPTZ checked_at "NN"
+  }
+  audit_logs {
+    BIGSERIAL id PK
+    UUID actor_id FK
+    VARCHAR action "NN"
+    VARCHAR entity_type
+    VARCHAR entity_id
+    JSONB details "NN"
+    VARCHAR ip_address
+    TIMESTAMPTZ created_at "NN"
+  }

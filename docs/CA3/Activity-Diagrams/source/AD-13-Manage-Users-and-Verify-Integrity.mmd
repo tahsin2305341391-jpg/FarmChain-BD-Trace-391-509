@@ -1,0 +1,29 @@
+%% FarmChain Trace - AD-13 Manage Users and Verify Integrity (UC-17, UC-16, UC-18)
+%% UML activity diagram. Start = filled circle, end = framed circle,
+%% actions = rounded rectangles, decisions = diamonds with Yes/No guards.
+flowchart TD
+  classDef act fill:#ffffff,stroke:#333,stroke-width:1px,color:#111
+  classDef dec fill:#fffbe6,stroke:#333,stroke-width:1px,color:#111
+  classDef bad fill:#fdecea,stroke:#a33,stroke-width:1px,color:#111
+  classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px,color:#111
+  START@{ shape: f-circ, label: " " }
+  END@{ shape: dbl-circ, label: " " }
+  style START fill:#000,stroke:#000
+  A1("Open Admin Panel"):::act
+  D0{"Which task?"}:::dec
+  U1("Select User & Action"):::act
+  DU{"Change allowed?"}:::dec
+  UX("Show Error"):::bad
+  U2("Update Status / Role"):::act
+  U3("Record Audit Log"):::ok
+  V1("Run Verify All"):::act
+  DV{"All chains PASS?"}:::dec
+  VX("List Failed Batches"):::bad
+  VOK("Show PASS Summary"):::ok
+  START --> A1 --> D0
+  D0 -- Manage users --> U1 --> DU
+  DU -- No --> UX --> END
+  DU -- Yes --> U2 --> U3 --> END
+  D0 -- Verify integrity --> V1 --> DV
+  DV -- No --> VX --> END
+  DV -- Yes --> VOK --> END

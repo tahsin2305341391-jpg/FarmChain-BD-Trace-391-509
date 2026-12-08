@@ -1,0 +1,32 @@
+%% FarmChain Trace - SD 18 Role-based-dashboard
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Signed-in user
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as dashboard.service
+  participant DB as PostgreSQL
+  U->>C: Open /app dashboard
+  C->>+R: GET /api/dashboard (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(any role) + validate(input)
+  R->>+K: dashboard.get
+  K->>+S: getDashboard(user)
+  alt FARMER
+    S->>DB: counts of products, batches by stage, pending outgoing transfers
+  else DISTRIBUTOR
+    S->>DB: incoming pending, inventory, movements
+  else RETAILER
+    S->>DB: incoming pending, inventory, low-stock items
+  else ADMIN
+    S->>DB: users by role/status, batches by stage, transfers by status, recent integrity failures
+  end
+  S-->>-K: stats
+  K-->>-R: 200 OK
+  R-->>-C: JSON
+  C->>C: DashboardLayout shows role navigation (routes/navigation.js)
+  C-->>U: Role dashboard with live counts

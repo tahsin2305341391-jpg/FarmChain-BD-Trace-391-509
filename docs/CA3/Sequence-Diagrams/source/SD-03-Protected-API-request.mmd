@@ -1,0 +1,34 @@
+%% FarmChain Trace - SD 03 Protected-API-request
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Signed-in user
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as Domain service
+  participant DB as PostgreSQL
+  U->>C: Open a protected page
+  C->>+R: GET/POST /api/... with Authorization: Bearer JWT
+  alt Missing or malformed token
+    R-->>C: 401 Unauthorized
+  else Token invalid or expired
+    R-->>C: 401 "Invalid authentication token." / "Your session has expired."
+  else Token valid
+    R->>DB: SELECT user by id
+    alt User missing or not ACTIVE
+      R-->>C: 401 "Your account is not active."
+    else Role not allowed by authorize()
+      R-->>C: 403 Forbidden
+    else Input fails validate()
+      R-->>C: 422 validation errors
+    else Allowed
+      R->>+K: handler
+      K->>+S: service call
+      S->>DB: parameterised SQL
+      DB-->>S: rows
+      S-->>-K: result
+      K-->>-R: 200 JSON
+      R-->>-C: response
+    end
+  end

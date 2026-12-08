@@ -1,0 +1,28 @@
+%% FarmChain Trace - SD 16 Admin-verifies-the-integrity-of-all-batches
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Administrator
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as integrity.service
+  participant DB as PostgreSQL
+  U->>C: Click Verify all batches
+  C->>+R: POST /api/admin/integrity/verify-all (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(ADMIN) + validate(input)
+  R->>+K: admin.verifyAll
+  K->>+S: verifyAll(admin, ip)
+  S->>DB: SELECT all batch ids
+  loop Each batch
+    S->>DB: SELECT events, then recompute SHA-256 chain
+    S->>DB: INSERT integrity_checks (source ADMIN)
+  end
+  S->>DB: INSERT audit_logs INTEGRITY_VERIFY_ALL
+  S-->>-K: summary {totalBatches, passed, failed, failedBatches[]}
+  K-->>-R: 200 OK
+  R-->>-C: JSON
+  C-->>U: Results table with PASS / FAIL and Failures tab

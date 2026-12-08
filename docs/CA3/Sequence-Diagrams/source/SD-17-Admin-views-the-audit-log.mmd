@@ -1,0 +1,25 @@
+%% FarmChain Trace - SD 17 Admin-views-the-audit-log
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Administrator
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as audit.repository
+  participant DB as PostgreSQL
+  U->>C: Open Audit Logs and filter
+  C->>+R: GET /api/admin/audit-logs?action=&page= (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(ADMIN) + validate(input)
+  R->>+K: admin.auditLogs
+  K->>K: parsePagination(page, limit <= 100)
+  K->>+S: list(filters, page)
+  S->>DB: SELECT audit_logs JOIN users WHERE filters ORDER BY created_at DESC LIMIT/OFFSET
+  DB-->>S: rows + total
+  S-->>-K: items
+  K-->>-R: 200 {items, pagination}
+  R-->>-C: JSON
+  C-->>U: Filtered audit log table

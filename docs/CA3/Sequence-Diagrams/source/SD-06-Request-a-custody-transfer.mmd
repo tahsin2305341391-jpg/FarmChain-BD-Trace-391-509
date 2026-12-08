@@ -1,0 +1,35 @@
+%% FarmChain Trace - SD 06 Request-a-custody-transfer
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Farmer / Distributor
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as transfer.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  U->>C: Choose batch and recipient, send request
+  C->>+R: POST /api/transfers (Bearer JWT)
+  R->>R: authenticate: verify JWT signature, issuer, expiry
+  R->>DB: SELECT user by id (status re-checked)
+  DB-->>R: user row
+  R->>R: authorize(FARMER, DISTRIBUTOR) + validate(input)
+  R->>+K: transfers.create
+  K->>+S: create(user, {batchId, toUserId, note}, ip)
+  S->>DB: BEGIN, then SELECT batch FOR UPDATE
+  alt Not current custodian / wrong stage / pending transfer exists / recipient wrong role or not ACTIVE
+    S->>DB: ROLLBACK
+    S-->>K: 403 / 409 / 422
+  else Valid
+    S->>DB: INSERT custody_transfers (status PENDING)
+    S->>+H: appendEvent(TRANSFER_REQUESTED)
+    H->>DB: INSERT custody_events + UPDATE chain head
+    H-->>-S: event
+    S->>DB: INSERT audit_logs TRANSFER_REQUESTED
+    S->>DB: COMMIT
+    S-->>-K: transfer
+  end
+  K-->>-R: 201 Created
+  R-->>-C: transfer JSON
+  C-->>U: Request shown as Pending (custody unchanged)

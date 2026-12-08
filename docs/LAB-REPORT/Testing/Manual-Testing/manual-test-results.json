@@ -1,0 +1,231 @@
+{
+  "executedOn": "2026-12-08T19:23:38.644Z",
+  "environment": "Local: Linux container, Chromium (Playwright), Node 22, PostgreSQL 16, synthetic demo data",
+  "results": [
+    {
+      "id": "MT-01",
+      "status": "Pass",
+      "actual": "Landing page loaded with live counts from the API and a Verify/Scan action.",
+      "evidence": "MT-01-landing.png",
+      "executedAt": "2026-12-08T19:22:41.359Z"
+    },
+    {
+      "id": "MT-03",
+      "status": "Pass",
+      "actual": "Stayed on /register; password rule message shown; no account created.",
+      "evidence": "MT-03-weak-password.png",
+      "executedAt": "2026-12-08T19:22:43.865Z"
+    },
+    {
+      "id": "MT-02",
+      "status": "Pass",
+      "actual": "Account created; redirected to the Farmer dashboard.",
+      "evidence": "MT-02-register-form.png, MT-02-farmer-dashboard.png",
+      "executedAt": "2026-12-08T19:22:45.187Z"
+    },
+    {
+      "id": "MT-25",
+      "status": "Pass",
+      "actual": "Profile saved; success notification shown and new location displayed.",
+      "evidence": "MT-25-profile.png",
+      "executedAt": "2026-12-08T19:22:46.914Z"
+    },
+    {
+      "id": "MT-26",
+      "status": "Pass",
+      "actual": "Change rejected with message “Current password is incorrect.”.",
+      "evidence": "MT-26-change-password-wrong-current.png",
+      "executedAt": "2026-12-08T19:22:48.210Z"
+    },
+    {
+      "id": "MT-27",
+      "status": "Pass",
+      "actual": "Password changed; logged out and logged in again with the new password.",
+      "evidence": "MT-27-change-password.png",
+      "executedAt": "2026-12-08T19:22:49.368Z"
+    },
+    {
+      "id": "MT-09",
+      "status": "Pass",
+      "actual": "Product “Tomato” added and listed as Active.",
+      "evidence": "MT-09-products.png",
+      "executedAt": "2026-12-08T19:22:53.430Z"
+    },
+    {
+      "id": "MT-10",
+      "status": "Pass",
+      "actual": "Validation error “Harvest date cannot be in the future.”; batch not saved.",
+      "evidence": "MT-10-future-harvest.png",
+      "executedAt": "2026-12-08T19:22:55.143Z"
+    },
+    {
+      "id": "MT-11",
+      "status": "Pass",
+      "actual": "Batch FCT-2026-000009 created at stage At farm with the genesis custody event.",
+      "evidence": "MT-11-batch-registered.png",
+      "executedAt": "2026-12-08T19:22:56.060Z"
+    },
+    {
+      "id": "MT-12",
+      "status": "Pass",
+      "actual": "Integrity verification PASS shown with events checked.",
+      "evidence": "MT-12-verify-integrity.png",
+      "executedAt": "2026-12-08T19:22:56.738Z"
+    },
+    {
+      "id": "MT-13",
+      "status": "Pass",
+      "actual": "Transfer listed as Pending; custodian unchanged until accepted.",
+      "evidence": "MT-13-transfer-modal.png, MT-13-outgoing.png",
+      "executedAt": "2026-12-08T19:22:57.045Z"
+    },
+    {
+      "id": "MT-28a",
+      "status": "Pass",
+      "actual": "Setup: second batch FCT-2026-000010 sent to distributor for the rejection case.",
+      "evidence": "",
+      "executedAt": "2026-12-08T19:22:59.715Z"
+    },
+    {
+      "id": "MT-24",
+      "status": "Pass",
+      "actual": "Administrator blocked from the farmer-only page (“Access denied”).",
+      "evidence": "MT-24-role-guard.png",
+      "executedAt": "2026-12-08T19:23:01.603Z"
+    },
+    {
+      "id": "MT-04",
+      "status": "Pass",
+      "actual": "Logged in; reached the Distributor dashboard.",
+      "evidence": "MT-04-login.png",
+      "executedAt": "2026-12-08T19:23:03.477Z"
+    },
+    {
+      "id": "MT-14",
+      "status": "Pass",
+      "actual": "Transfer accepted; batch appears in Current Inventory.",
+      "evidence": "MT-14-incoming.png, MT-14-inventory.png",
+      "executedAt": "2026-12-08T19:23:04.381Z"
+    },
+    {
+      "id": "MT-15",
+      "status": "Pass",
+      "actual": "Movement “In transit” added to the batch’s custody timeline.",
+      "evidence": "MT-15-movement-modal.png, MT-15-movement-recorded.png",
+      "executedAt": "2026-12-08T19:23:05.835Z"
+    },
+    {
+      "id": "MT-16",
+      "status": "Pass",
+      "actual": "Pending transfer request to the retailer created.",
+      "evidence": "MT-16-transfer-to-retailer.png",
+      "executedAt": "2026-12-08T19:23:09.168Z"
+    },
+    {
+      "id": "MT-28",
+      "status": "Pass",
+      "actual": "Transfer rejected with a reason and shown as Rejected under All incoming; custody stays with the farmer.",
+      "evidence": "MT-28-reject-modal.png, MT-28-rejected.png",
+      "executedAt": "2026-12-08T19:23:09.686Z"
+    },
+    {
+      "id": "MT-29",
+      "status": "Pass",
+      "actual": "Distributor dashboard shows inventory, pending and recent activity.",
+      "evidence": "MT-29-distributor-dashboard.png",
+      "executedAt": "2026-12-08T19:23:11.818Z"
+    },
+    {
+      "id": "MT-17",
+      "status": "Pass",
+      "actual": "Batch accepted; shown In stock with full quantity on the availability board.",
+      "evidence": "MT-17-retailer-inventory.png",
+      "executedAt": "2026-12-08T19:23:12.811Z"
+    },
+    {
+      "id": "MT-18",
+      "status": "Pass",
+      "actual": "Status Low stock (120 KG) saved and shown on the batch.",
+      "evidence": "MT-18-availability-modal.png, MT-18-availability-updated.png",
+      "executedAt": "2026-12-08T19:23:16.376Z"
+    },
+    {
+      "id": "MT-19",
+      "status": "Pass",
+      "actual": "QR image and trace link /trace/_l69BX3-Q16XJIHt shown; viewing again returns the same code.",
+      "evidence": "MT-19-qr-generated.png, MT-19-qr-view.png",
+      "executedAt": "2026-12-08T19:23:21.892Z"
+    },
+    {
+      "id": "MT-30",
+      "status": "Pass",
+      "actual": "Logout confirmation dialog shown; session cleared and redirected to /login.",
+      "evidence": "MT-30-logged-out.png",
+      "executedAt": "2026-12-08T19:23:24.437Z"
+    },
+    {
+      "id": "MT-05",
+      "status": "Pass",
+      "actual": "Generic message “Invalid email or password.”.",
+      "evidence": "MT-05-wrong-password.png",
+      "executedAt": "2026-12-08T19:23:24.861Z"
+    },
+    {
+      "id": "MT-07",
+      "status": "Pass",
+      "actual": "Product, origin, harvest date, stage, journey and integrity PASS shown without login; no e-mail addresses on the page.",
+      "evidence": "MT-07-public-trace.png",
+      "executedAt": "2026-12-08T19:23:26.525Z"
+    },
+    {
+      "id": "MT-08",
+      "status": "Pass",
+      "actual": "“Product not found” message shown with no product data.",
+      "evidence": "MT-08-unknown-trace.png",
+      "executedAt": "2026-12-08T19:23:27.926Z"
+    },
+    {
+      "id": "MT-06",
+      "status": "Pass",
+      "actual": "Manual entry opened /trace/<code> at mobile width (390 px) with no horizontal overflow.",
+      "evidence": "MT-06-scan-mobile.png, MT-06-trace-mobile.png",
+      "executedAt": "2026-12-08T19:23:28.220Z"
+    },
+    {
+      "id": "MT-20",
+      "status": "Pass",
+      "actual": "Users by role, batches by stage and transfers by status shown.",
+      "evidence": "MT-20-admin-dashboard.png",
+      "executedAt": "2026-12-08T19:23:30.062Z"
+    },
+    {
+      "id": "MT-21",
+      "status": "Pass",
+      "actual": "Only active farmers listed (6 rows) with Suspend actions.",
+      "evidence": "MT-21-admin-users-filter.png",
+      "executedAt": "2026-12-08T19:23:32.331Z"
+    },
+    {
+      "id": "MT-31",
+      "status": "Pass",
+      "actual": "Account suspended; login refused with “Your account has been suspended…”; account re-activated.",
+      "evidence": "MT-31-suspended-login.png",
+      "executedAt": "2026-12-08T19:23:33.034Z"
+    },
+    {
+      "id": "MT-22",
+      "status": "Pass",
+      "actual": "Every batch checked: 10 of 10 batch chains are intact (Dec 8, 2026, 07:23 PM).",
+      "evidence": "MT-22-integrity-verify-all.png",
+      "executedAt": "2026-12-08T19:23:35.712Z"
+    },
+    {
+      "id": "MT-23",
+      "status": "Pass",
+      "actual": "Only “Transfer accepted” entries listed (9 entries).",
+      "evidence": "MT-23-audit-filter.png",
+      "executedAt": "2026-12-08T19:23:37.439Z"
+    }
+  ],
+  "pageErrors": []
+}

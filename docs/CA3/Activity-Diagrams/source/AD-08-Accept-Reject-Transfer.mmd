@@ -1,0 +1,24 @@
+%% FarmChain Trace - AD-08 Accept / Reject Transfer (UC-09)
+%% UML activity diagram. Start = filled circle, end = framed circle,
+%% actions = rounded rectangles, decisions = diamonds with Yes/No guards.
+flowchart TD
+  classDef act fill:#ffffff,stroke:#333,stroke-width:1px,color:#111
+  classDef dec fill:#fffbe6,stroke:#333,stroke-width:1px,color:#111
+  classDef bad fill:#fdecea,stroke:#a33,stroke-width:1px,color:#111
+  classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px,color:#111
+  START@{ shape: f-circ, label: " " }
+  END@{ shape: dbl-circ, label: " " }
+  style START fill:#000,stroke:#000
+  A1("Open Requests"):::act
+  A2("Select Request"):::act
+  D1{"Accept transfer?"}:::dec
+  R1("Reject Transfer"):::act
+  A3("Update Custody & Stage"):::act
+  D2{"Update saved?"}:::dec
+  X1("Update Failed"):::bad
+  OK("Transfer Accepted"):::ok
+  START --> A1 --> A2 --> D1
+  D1 -- No --> R1 --> END
+  D1 -- Yes --> A3 --> D2
+  D2 -- No --> X1 --> END
+  D2 -- Yes --> OK --> END

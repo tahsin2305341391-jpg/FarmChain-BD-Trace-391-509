@@ -1,0 +1,46 @@
+%% FarmChain Trace - SD 08 Reject-or-cancel-a-custody-transfer
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Recipient / Sender
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as transfer.service
+  participant H as chain.service
+  participant DB as PostgreSQL
+  alt Recipient rejects
+    U->>C: Reject with reason
+    C->>+R: POST /api/transfers/:id/reject
+    R->>R: authenticate + authorize(DISTRIBUTOR, RETAILER) + validate
+    R->>+K: transfers.reject
+    K->>+S: reject(user, id, {reason})
+    S->>DB: BEGIN, then lock batch, then transfer
+    S->>S: check user is recipient and status PENDING
+    S->>DB: UPDATE custody_transfers SET status REJECTED
+    S->>+H: appendEvent(TRANSFER_REJECTED)
+    H->>DB: INSERT custody_events
+    H-->>-S: event
+    S->>DB: INSERT audit_logs, then COMMIT
+    S-->>-K: transfer
+    K-->>-R: 200 OK
+    R-->>-C: JSON
+  else Sender cancels
+    U->>C: Cancel pending request
+    C->>+R: POST /api/transfers/:id/cancel
+    R->>R: authenticate + authorize(FARMER, DISTRIBUTOR) + validate
+    R->>+K: transfers.cancel
+    K->>+S: cancel(user, id, {reason})
+    S->>DB: BEGIN, then lock batch, then transfer
+    S->>S: check user is sender and status PENDING
+    S->>DB: UPDATE custody_transfers SET status CANCELLED
+    S->>+H: appendEvent(TRANSFER_CANCELLED)
+    H->>DB: INSERT custody_events
+    H-->>-S: event
+    S->>DB: INSERT audit_logs, then COMMIT
+    S-->>-K: transfer
+    K-->>-R: 200 OK
+    R-->>-C: JSON
+  end
+  Note over S,DB: Custodian and batch status are not changed in either branch
+  C-->>U: Updated transfer status

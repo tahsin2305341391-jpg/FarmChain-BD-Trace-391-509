@@ -1,0 +1,31 @@
+%% FarmChain Trace - SD 01 User-registration
+%% Re-drawn from server/src (routes, middleware, controllers, services)
+sequenceDiagram
+  autonumber
+  actor U as Visitor
+  participant C as React Client
+  participant R as Express API (router + middleware)
+  participant K as Controller
+  participant S as auth.service
+  participant DB as PostgreSQL
+  U->>C: Fill registration form (role, name, email, password)
+  C->>C: Client-side validation
+  C->>+R: POST /api/auth/register
+  R->>R: registerLimiter (30 / hour / IP) + validate(register)
+  R->>+K: auth.register
+  K->>+S: register(input, ip)
+  S->>S: Reject role ADMIN (no self-registration)
+  S->>DB: SELECT user WHERE email = ?
+  alt Email already exists
+    DB-->>S: existing row
+    S-->>K: 409 Conflict
+  else New email
+    S->>S: bcrypt.hash(password, 12)
+    S->>DB: INSERT users (status ACTIVE, or PENDING in approval mode)
+    S->>DB: INSERT audit_logs USER_REGISTERED
+    S->>S: signToken (JWT, 8 h) unless PENDING
+    S-->>-K: user, token, message
+  end
+  K-->>-R: 201 Created / error JSON
+  R-->>-C: response
+  C-->>U: Dashboard (ACTIVE) or "awaiting approval" message
