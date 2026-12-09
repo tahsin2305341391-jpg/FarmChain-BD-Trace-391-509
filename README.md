@@ -126,8 +126,16 @@ for either member.
 
 ## Project management
 
-- Notion workspace: [FarmChain Trace](https://app.notion.com/p/426538abb49f81c48774d4c883f7cded). It includes the
-  project dashboard and the daily journal tracker, which mirror `JOURNAL.md`.
+- Notion workspace: [FarmChain Trace](https://app.notion.com/p/426538abb49f81c48774d4c883f7cded).
+- Final dashboard and daily journal tracker: [Final Project Dashboard & Daily Journal](https://app.notion.com/p/431538abb49f815baf99fe6048ef850b).
+  It mirrors `JOURNAL.md`, `CONTRIBUTING.md` and the [final checklist](docs/FINAL-CHECKLIST.md).
+
+## Deployment status (verified 9 Dec 2026)
+
+| Component | Status | Evidence |
+|---|---|---|
+| API + PostgreSQL (Render) | **Live** | [`/api/health`](https://farmchain-trace-api.onrender.com/api/health) returns 200; database-backed routes respond. The free plan has a cold start of about 18 s. |
+| Web app (Vercel) | **Not yet hosted** | Build passes. Hosting needs the team's Vercel account. Steps are in [docs/FINAL-CHECKLIST.md](docs/FINAL-CHECKLIST.md#what-is-needed-to-finish-frontend-hosting). |
 
 ## Scope notes
 

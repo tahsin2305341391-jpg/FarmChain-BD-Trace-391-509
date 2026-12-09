@@ -1,5 +1,9 @@
 # Audit: Lab Report and Lab Final (existing submissions)
 
+> **Team decision (9 December 2026):** the Lab Report and Lab Final are submitted **exactly as originally prepared**.
+> No corrected copies were made, and the original documents and PDFs were not modified, regenerated or replaced.
+> This audit is kept only as a record of the differences found. It does not authorise any change to those documents.
+
 - **Audited:** 9 December 2026. Read-only: no submitted file was changed.
 - **Lab Report:** Google Doc *Lab Report_391_509_Farmchain* (last edited 8 Dec 14:37) and its PDF (7 Dec 21:15). Both are on Drive.
 - **Lab Final:** *Lab Final Report_391_509.docx* (8 Dec 17:05) and its PDF (8 Dec 17:06, 118 pages). Both are on Drive.

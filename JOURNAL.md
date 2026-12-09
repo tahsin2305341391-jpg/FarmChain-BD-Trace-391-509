@@ -125,11 +125,11 @@ listed separately and are not counted as either member's contribution.
 | Wed 02 Dec | Verified (Drive metadata) | Team (author not recorded) | Drive files created: Complete SRS (.docx), Assessment 01 and Assessment 02 (.docx), CA3 progress draft (.docx). | Drive file metadata |
 | Thu 03 Dec | Verified (Git) | Taskin and Joya | Final repository farmchain-bd-trace-391-509 created. Taskin: backend services, security, repositories, migrations, seeding, public trace services, tests, E2E, security/deployment docs, production config, auth-timing and pagination fixes. Joya: proposal, DB design doc, initial schema, all frontend pages/components/routing/styling, SRS, testing and frontend design docs, photography assets, duplicate-submission fix. | 35 commits: Taskin 18, Joya 17 |
 | Fri 04 Dec | Verified (Git + Drive) | Taskin | Unit tests for format/pagination, middleware/error handling, rate limiting and API security. Lab Report Google Doc created (author not recorded). | 3ac91e4, e97f41c, 631b8e7, 0c8c011; Drive metadata |
-| Sat 05 Dec | Verified (Git) | Taskin | Commit “update complete FarmChain Trace professional project”. It reverted three earlier fixes (auth timing, pagination validation, duplicate-submission guard); these were restored on 8 Dec. | 89be327 |
+| Sat 05 Dec | Verified (Git) | Taskin | Commit “update complete FarmChain Trace professional project”, deployed to Render (GitHub deployment record). It reverted three earlier fixes (auth timing, pagination validation, duplicate-submission guard); these were restored on 8 Dec. | 89be327; GitHub deployments of farmchain-db and farmchain-trace-api |
 | Sun 06 Dec | No verifiable historical evidence available | — | — | — |
 | Mon 07 Dec | Verified (Drive metadata) | Team (author not recorded) | Assessment 01/02 updated; CA3 drafts, UML sequence/class documents and Assessment 03 created; Drive folder “SE 331_Farmchain_391_509” created (21:06); Lab Report PDF created (21:15). | Drive file metadata |
-| Tue 08 Dec | Verified (Git + Drive + test logs) | Team, with AI assistance (Claude) | Lab Final DOCX created (13:51) and PDF exported (17:06). AI-assisted commits: restored the three reverted fixes (1fe4566), added diagram sources and executed test evidence (bfb69a4), added CA1, CA2 and CA3 DOCX/PDF (f718dc5, bee9948, 087fe2f). Jest 99/99 passed (19:24 UTC); 31/31 manual UI cases passed. | Drive metadata; commits 1fe4566, bfb69a4, f718dc5, bee9948, 087fe2f; docs/LAB-REPORT/Testing/ |
-| Wed 09 Dec | Verified (Git) | Team, with AI assistance (Claude) | Lab Report / Lab Final audit added (originals left unchanged by team decision); AD-13 labelled as reconstructed; CA1 commit count corrected; JOURNAL.md, CONTRIBUTING.md and README updated; Notion tracker created. Submission date. | 163e7f2 and later commits on 9 Dec |
+| Tue 08 Dec | Verified (Git + Drive + test logs) | Team, with AI assistance (Claude) | Lab Final DOCX created (13:51) and PDF exported (17:06). AI-assisted commits: restored the three reverted fixes (1fe4566, auto-deployed to Render), added diagram sources and executed test evidence (bfb69a4), added CA1, CA2 and CA3 DOCX/PDF (f718dc5, bee9948, 087fe2f). Jest 99/99 passed (19:24 UTC); 31/31 manual UI cases passed. | Drive metadata; commits 1fe4566, bfb69a4, f718dc5, bee9948, 087fe2f; docs/LAB-REPORT/Testing/ |
+| Wed 09 Dec | Verified (Git) | Team, with AI assistance (Claude) | Lab Report / Lab Final audit added (originals left unchanged by team decision); AD-13 labelled as reconstructed; CA1 commit count corrected; JOURNAL.md, CONTRIBUTING.md, README and final checklist added; Notion tracker created; live Render API verified (health 200, database responding). Submission date. | 163e7f2, 376a96c and later commits on 9 Dec; live checks of farmchain-trace-api.onrender.com |
 
 ## Detailed entries for dates with evidence
 
@@ -237,12 +237,19 @@ Recorded in detail in the first repository's own `JOURNAL.md`.
   - The audit records the differences only.
 - AD-13 is labelled “Reconstructed — Original diagram unavailable for verification”.
 - CA1 old-repository commit count corrected to Taskin 20 / Joya 10.
-- JOURNAL.md, CONTRIBUTING.md, README.md and the Notion tracker brought into agreement.
+- JOURNAL.md, CONTRIBUTING.md, README.md, `docs/FINAL-CHECKLIST.md` and the Notion tracker brought into agreement.
+- Deployment check:
+  - `https://farmchain-trace-api.onrender.com/api/health` returned 200.
+  - Database-backed routes responded with 404/401 as expected.
+  - GitHub shows the last Render deploy at 1fe4566 (8 Dec, success).
+  - No hosted frontend was found.
 
 ## Notion
 
 - Original workspace (29 Nov 2026): https://app.notion.com/p/426538abb49f81c48774d4c883f7cded
-- The project dashboard and daily journal tracker hold the same dated entries as this file.
+- Final dashboard and daily journal tracker (9 Dec 2026): https://app.notion.com/p/431538abb49f815baf99fe6048ef850b
+  - Its “Daily Journal Tracker” database has the same 81 dated rows as the table above.
+  - Its “Commit Log (verified)” database lists all 77 commits of both repositories.
 - When an entry changes, update this file and the Notion tracker in the same sitting.
 
 ## Notes
