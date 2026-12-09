@@ -57,7 +57,7 @@ const AD = [
   { id: 'AD-12', title: 'Scan QR / View Public Trace', uc: 'UC-14, UC-15', fr: 'FR15, FR16, FR17', sd: 'SD-12', actor: 'Consumer (no account)', status: 'Approved',
     flow: 'The Consumer scans the QR code (or enters the code) and the browser opens the trace URL. If no batch is found the Consumer scans again. For a found batch the system loads the custody history and checks the hash integrity of the chain. A valid chain shows the verified trace (origin, journey, availability and PASS badge); an invalid chain shows a warning and the failure is recorded for the Administrator.',
     decisions: ['Batch found? – No: Scan Again; Yes: Check Hash Integrity.', 'Hash valid? – No: Show Warning; Yes: Show Verified Trace.'] },
-  { id: 'AD-13', title: 'Manage Users and Verify Integrity', uc: 'UC-17, UC-16, UC-18', fr: 'FR19, FR20, FR18', sd: 'SD-14, SD-15, SD-16, SD-17', actor: 'Administrator', status: 'Reconstructed in this revision',
+  { id: 'AD-13', title: 'Manage Users and Verify Integrity', uc: 'UC-17, UC-16, UC-18', fr: 'FR19, FR20, FR18', sd: 'SD-14, SD-15, SD-16, SD-17', actor: 'Administrator', status: 'Reconstructed — Original diagram unavailable for verification',
     flow: 'The Administrator opens the admin panel and chooses a task. To manage users, the Administrator selects a user and an action (activate, suspend or change role). The system checks the safeguards: no change to the Administrator’s own account, no role change for users with batches or transfers, and no demotion of the last active Administrator. A disallowed change shows an error; an allowed change updates the status or role and records an audit log entry. To verify integrity, the Administrator runs “Verify all batches”; the system re-computes every chain and either shows a PASS summary or lists the failed batches with their issues.',
     decisions: ['Which task? – Manage users or Verify integrity.', 'Change allowed? – No: Show Error; Yes: Update Status / Role, then Record Audit Log.', 'All chains PASS? – No: List Failed Batches; Yes: Show PASS Summary.'] },
 ];
@@ -120,18 +120,18 @@ const body = [
   n.table(['Source', 'Count', 'Finding'], [
     ['Lab Final report, §9.6 text', '7', '“Seven activity diagrams cover the main workflows. Each has a lane for the user and a lane for the system.” The count and the description of swimlanes do not match the diagrams actually included, which have no swimlanes.'],
     ['Lab Final report, pages of §9.6', '12', 'Twelve diagrams are included (AD-01 to AD-12). They are preserved unchanged in Appendix A.1.'],
-    ['Assessment 03 (CA3) text', '13', '“A total of 13 activity diagrams…”, listing the twelve workflows above plus “user management and integrity verification”.'],
-    ['This revision', '13', 'AD-01 to AD-12 are redrawn node-for-node from the approved diagrams (editable Mermaid sources). AD-13 is reconstructed from the CA3 description and the administrator code paths, because the thirteenth diagram is not present in the Lab Final report and the submitted CA3 PDF could not be extracted in this revision.'],
+    ['Assessment 03 (CA3) as submitted', '13 stated / 12 included', 'The text says “A total of 13 activity diagrams…”, listing the twelve workflows above plus “user management and integrity verification”, but the submitted PDF contains only twelve diagrams (pp. 3–14, Activity Diagram-1 to Activity Diagram-12; checked 9 December 2026).'],
+    ['This revision', '13', 'AD-01 to AD-12 are redrawn node-for-node from the approved diagrams (editable Mermaid sources). AD-13 is reconstructed from the CA3 description and the administrator code paths (server/src/services/admin.service.js), because no thirteenth diagram exists in any submitted document. It is labelled “Reconstructed — Original diagram unavailable for verification” and is not an approved original.'],
   ], [24, 9, 67], 'Reconciliation of activity diagram counts'),
-  n.note('Action for the team: if the submitted CA3 PDF contains an original thirteenth diagram, compare it with AD-13 below and keep the approved version. The swimlane statement in the Lab Final report should read “Each diagram shows the user’s and the system’s actions in sequence, with decisions shown as diamonds.”'),
+  n.note('The swimlane statement in the Lab Final report should read “Each diagram shows the user’s and the system’s actions in sequence, with decisions shown as diamonds.” AD-13 is a reconstruction, not an approved original.'),
   ...AD.flatMap((a, i) => [
     n.h2(`1.${i + 5} ${a.id}: ${a.title}`),
     n.kv([
       ['Use case(s)', a.uc], ['Actor', a.actor], ['Requirements', a.fr], ['Related sequence diagram(s)', a.sd],
       ['Description', a.flow], ['Decision nodes', { bullets: a.decisions }],
-      ['Status', a.status === 'Approved' ? 'Approved diagram (Lab Final report); redrawn without change to nodes or flows. Original in Appendix A.1.' : 'New in this revision; reconstructed from the CA3 written description and server/src/services/admin.service.js.'],
+      ['Status', a.status === 'Approved' ? 'Approved diagram (Lab Final report); redrawn without change to nodes or flows. Original in Appendix A.1.' : 'Reconstructed — Original diagram unavailable for verification. Not an approved original: drawn in this revision from the CA3 written description and server/src/services/admin.service.js.'],
     ], `${a.id} – ${a.title}`, { labelRatio: 0.26 }),
-    n.fig(adFile(a.id), `${a.id}: ${a.title} activity diagram`, { maxH: a.id === 'AD-13' ? 700 : 560 }),
+    n.fig(adFile(a.id), a.id === 'AD-13' ? `${a.id}: ${a.title} activity diagram (${a.status})` : `${a.id}: ${a.title} activity diagram`, { maxH: a.id === 'AD-13' ? 700 : 560 }),
   ]),
 
   n.h1('2. Sequence Diagrams'),
@@ -241,7 +241,7 @@ const body = [
   n.table(['Change', 'Reason'], [
     ['Activity, sequence and class diagrams and the ERD are provided as editable Mermaid sources with PNG/SVG renders (docs/CA3/…/source).', 'Editable sources were required; the approved diagrams existed only as images.'],
     ['AD-01 to AD-12 redrawn with identical nodes, decisions and flows; originals kept in Appendix A.1.', 'Preserve the approved design while providing editable files.'],
-    ['AD-13 “Manage Users and Verify Integrity” added.', 'CA3 states 13 activity diagrams; only 12 were found in the submitted reports (see §1.4).'],
+    ['AD-13 “Manage Users and Verify Integrity” added and labelled “Reconstructed — Original diagram unavailable for verification”.', 'CA3 states 13 activity diagrams, but the submitted CA3 and Lab Final contain only 12 (see §1.4).'],
     ['Added the use case mapping table, notation table and a description for every activity diagram.', 'Descriptions were required for each diagram.'],
     ['Sequence diagrams redrawn from server/src with numbered messages and placed on landscape pages; a description added for each.', 'Readability at page size; content cross-checked with the code. Originals in Appendix A.2.'],
     ['Added class responsibility and multiplicity tables and the list of 18 foreign keys.', 'Supports the approved class diagram and ERD text with checkable detail; verified against server/migrations.'],
