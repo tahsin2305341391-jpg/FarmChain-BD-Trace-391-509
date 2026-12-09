@@ -20,7 +20,7 @@ Counts were taken from `git log` on 9 December 2026, grouped by author account.
 | Repository | Period | Taskin | Joya | AI-assisted (`Claude`) |
 |---|---|---|---|---|
 | [FarmChain-Trace](https://github.com/tahsin2305341391-jpg/FarmChain-Trace) (first repository, branch `develop`) | 28 Nov – 1 Dec 2026 | 20 | 10 | 0 |
-| [FarmChain-BD-Trace-391-509](https://github.com/tahsin2305341391-jpg/FarmChain-BD-Trace-391-509) (this repository) | 3 – 9 Dec 2026 | 23 | 17 | 6 |
+| [FarmChain-BD-Trace-391-509](https://github.com/tahsin2305341391-jpg/FarmChain-BD-Trace-391-509) (this repository) | 3 – 9 Dec 2026 | 23 | 17 | see §2.3 |
 
 AI-assisted commits were made during a working session at the team's request. They are listed in §2.3 and are not
 counted as either member's work.
@@ -82,8 +82,10 @@ counted as either member's work.
 | bee9948 | 8 Dec | CA2 SRS and use case descriptions (DOCX + PDF) |
 | 087fe2f | 8 Dec | CA3 System Design (DOCX + PDF) and document generator |
 | 163e7f2 | 9 Dec | Lab Report / Lab Final audit; AD-13 labelled reconstructed |
+| 376a96c | 9 Dec | JOURNAL.md, CONTRIBUTING.md, README update; CA1 commit-count fix |
+| 3307b73 | 9 Dec | Final repository checklist; deployment status; Notion links |
 
-Later commits on 9 Dec (journal, contribution record, README, CA1 count fix) are also AI-assisted.
+Any later documentation-only commit authored as `Claude` is also AI-assisted.
 
 ### 2.4 Planned versus actual distribution
 

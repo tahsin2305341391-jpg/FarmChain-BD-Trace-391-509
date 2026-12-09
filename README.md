@@ -121,7 +121,7 @@ Taken from verified Git history. See [CONTRIBUTING.md](CONTRIBUTING.md) for the 
 | **Taskin Tanisha Tahsin**<br>232-35-391 · `tahsin2305341391-jpg` | Backend, security, database integration, hash-chain, testing, deployment | Express API and services; JWT/bcrypt authentication, rate limiting, auth-timing and pagination hardening; migrations, repositories, seeding; SHA-256 hash-chain and tamper demo; Jest/Supertest and Playwright E2E tests; Render/Vercel deployment config; architecture, API, security and deployment docs; SRS functional, interface and business-rule sections | 20 / 23 |
 | **Tasmim Jewel Joya**<br>232-35-509 · `joya2305341509-lab` | Frontend, initial database schema, documentation | React components, layouts and all role pages (farmer, distributor, retailer, administrator, public trace); API integration and protected routing; styling and build configuration; duplicate-submission fix; initial database schema and design doc; project proposal; SRS user-class, NFR, data/security and assumptions sections; testing and frontend design docs | 10 / 17 |
 
-Commits authored as `Claude` (6 so far) were AI-assisted work done at the team's request. They are not counted
+Commits authored as `Claude` (listed in CONTRIBUTING.md §2.3) were AI-assisted work done at the team's request. They are not counted
 for either member.
 
 ## Project management
