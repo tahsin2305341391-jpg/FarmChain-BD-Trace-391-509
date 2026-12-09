@@ -2,8 +2,13 @@
 
 **Farm-to-table agricultural supply chain traceability platform** with SHA-256 hash-linked custody records.
 
-Daffodil International University — Software Engineering Project
-Team: **Tahsin** (2305341391) · **Joya** (2305341509)
+| | |
+|---|---|
+| Institution | Daffodil International University, Department of Software Engineering |
+| Course | SE 331, Software Engineering Design Capstone Project, Fall 2026, Section C1 |
+| Teacher | Md. Shohel Arman, Assistant Professor |
+| Team | Taskin Tanisha Tahsin (232-35-391) · Tasmim Jewel Joya (232-35-509) |
+| Submission | 9 December 2026 |
 
 FarmChain Trace tracks agricultural product batches through **Farmer → Distributor → Retailer → Consumer**.
 Custody changes only when the intended recipient accepts a transfer. Every event is linked to the previous one by a
@@ -62,7 +67,7 @@ Full instructions: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | server | `npm run create-admin` | create an administrator securely |
 | server | `npm run seed:demo` | optional demo data (`DEMO_PASSWORD` required) |
 | server | `npm run tamper-demo -- <BATCH_CODE> [--restore]` | demonstrate tampering detection (dev only) |
-| server | `npm test` | 63 automated API/unit tests (needs `.env.test`) |
+| server | `npm test` | 99 automated API/unit tests in 10 suites (needs `.env.test`) |
 | client | `npm run dev` / `npm run build` | dev server / production build |
 | root | `node scripts/e2e.js <dir>` | Playwright end-to-end walkthrough |
 
@@ -87,3 +92,44 @@ render.yaml  Render blueprint (API + PostgreSQL)
 - [Installation & deployment](docs/DEPLOYMENT.md)
 - [Development progress](DEVELOPMENT_PROGRESS.md)
 - [Technical audit report](docs/AUDIT_REPORT.md)
+- [Development journal](JOURNAL.md) · [Contribution record](CONTRIBUTING.md)
+
+### Assessment documents (DOCX + PDF)
+
+| Assessment | Files |
+|---|---|
+| CA1: Project Proposal | `docs/CA1/Project-Proposal.{docx,pdf}` |
+| CA2: SRS and Use Case Descriptions | `docs/CA2/SRS.{docx,pdf}`, `docs/CA2/Use-Case-Descriptions.{docx,pdf}` |
+| CA3: System Design (UML, ERD, activity and sequence diagrams) | `docs/CA3/CA3-System-Design.{docx,pdf}` and diagram sources in `docs/CA3/` |
+| Lab Report / Lab Final | Submitted as originally prepared. Supporting diagrams and test evidence: `docs/LAB-REPORT/`, `docs/LAB-FINAL/`. Audit notes: `docs/audit/` |
+
+## Verified test results (8 Dec 2026)
+
+- **Automated:** Jest + Supertest, **99/99 passed in 10 suites**.
+  - Coverage: 87.53 % statements, 69.53 % branches, 91.76 % functions, 91.52 % lines.
+  - Evidence: `docs/LAB-REPORT/Testing/Automation-Testing/`.
+- **Manual UI:** **31/31 cases passed**. Evidence: `docs/LAB-REPORT/Testing/Manual-Testing/`.
+- **End-to-end:** `scripts/e2e.js` (Playwright), covering the Farmer → Distributor → Retailer → Consumer → Admin workflow.
+
+## Team contributions
+
+Taken from verified Git history. See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit-by-commit record and
+[JOURNAL.md](JOURNAL.md) for the dated log. No percentages are claimed.
+
+| Member | Area | Verified work (examples) | Commits (first repo / this repo) |
+|---|---|---|---|
+| **Taskin Tanisha Tahsin**<br>232-35-391 · `tahsin2305341391-jpg` | Backend, security, database integration, hash-chain, testing, deployment | Express API and services; JWT/bcrypt authentication, rate limiting, auth-timing and pagination hardening; migrations, repositories, seeding; SHA-256 hash-chain and tamper demo; Jest/Supertest and Playwright E2E tests; Render/Vercel deployment config; architecture, API, security and deployment docs; SRS functional, interface and business-rule sections | 20 / 23 |
+| **Tasmim Jewel Joya**<br>232-35-509 · `joya2305341509-lab` | Frontend, initial database schema, documentation | React components, layouts and all role pages (farmer, distributor, retailer, administrator, public trace); API integration and protected routing; styling and build configuration; duplicate-submission fix; initial database schema and design doc; project proposal; SRS user-class, NFR, data/security and assumptions sections; testing and frontend design docs | 10 / 17 |
+
+Commits authored as `Claude` (6 so far) were AI-assisted work done at the team's request. They are not counted
+for either member.
+
+## Project management
+
+- Notion workspace: [FarmChain Trace](https://app.notion.com/p/426538abb49f81c48774d4c883f7cded). It includes the
+  project dashboard and the daily journal tracker, which mirror `JOURNAL.md`.
+
+## Scope notes
+
+- The AI traceability pipeline (`docs/LAB-REPORT/AI-Pipeline/`) is **proposed future work**. It is not implemented.
+- FarmChain Trace is **not blockchain-based**. It uses SHA-256 hash-linked records in a centralised PostgreSQL database.

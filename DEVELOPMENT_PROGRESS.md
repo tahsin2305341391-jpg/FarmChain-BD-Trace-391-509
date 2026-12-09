@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-01
 
+> **Update, 2026-12-09.** The sections below are the 2026-12-01 record and are kept unchanged. Since then:
+> - The test suite grew to **99 tests in 10 suites, all passing** (run on 8 Dec 2026; evidence in
+>   `docs/LAB-REPORT/Testing/`). 31/31 manual UI cases also passed.
+> - Fixes undone by commit 89be327 were restored in 1fe4566.
+> - CA1, CA2 and CA3 documents were added under `docs/CA1`, `docs/CA2` and `docs/CA3`. The final project report
+>   (Lab Report / Lab Final) has been prepared and submitted as originally written.
+> - For deployment status see the README and [JOURNAL.md](JOURNAL.md). For contribution records see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Legend: ✅ implemented and verified · 🟡 implemented, needs action by the team · ⬜ not started
 
 ## Phase status

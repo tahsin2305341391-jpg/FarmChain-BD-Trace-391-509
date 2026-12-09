@@ -267,7 +267,7 @@ const body = [
   n.table(['Date (2026)', 'Verified milestone', 'Evidence', 'Status'], [
     ['23 Sep', '“FarmChain Trace 8-Day Accelerated Development & Delivery Plan” prepared (problem, roles, stack, MVP scope, hash-chain design)', 'Google Drive file, created 23 Sep 2026', 'Verified'],
     ['30 Sep', '“Project plan – Farm Chain” prepared (scope, MVP schema, execution plan, team parallelisation)', 'Google Drive file, created 30 Sep 2026', 'Verified'],
-    ['28 Nov – 1 Dec', 'First implementation repository (FarmChain-Trace): schema, API, UI work', '30 Git commits (Taskin 19, Joya 11)', 'Verified'],
+    ['28 Nov – 1 Dec', 'First repository (FarmChain-Trace): repository setup, proposal, contribution guidelines and SRS drafts (28–29 Nov); backend implementation (1 Dec)', '30 Git commits (Taskin 20, Joya 10)', 'Verified'],
     ['3 Dec – 5 Dec', 'Final repository farmchain-bd-trace-391-509: complete application, tests, documentation', '40 Git commits (Taskin 23, Joya 17)', 'Verified'],
     ['7 Dec', 'Assessment 1, 2, 3 and Lab Report PDFs uploaded', 'Google Drive file metadata', 'Verified'],
     ['8 Dec', 'Lab Final report uploaded; regression fix commit 1fe4566; 99/99 automated and 31/31 manual tests executed', 'Drive metadata, Git commits, test logs', 'Verified'],
