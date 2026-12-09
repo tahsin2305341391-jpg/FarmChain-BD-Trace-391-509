@@ -69,7 +69,8 @@ Full instructions: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | server | `npm run tamper-demo -- <BATCH_CODE> [--restore]` | demonstrate tampering detection (dev only) |
 | server | `npm test` | 99 automated API/unit tests in 10 suites (needs `.env.test`) |
 | client | `npm run dev` / `npm run build` | dev server / production build |
-| root | `node scripts/e2e.js <dir>` | Playwright end-to-end walkthrough |
+| root | `node scripts/e2e.js <dir>` | Playwright end-to-end walkthrough (**local/staging only**: it creates users and batches) |
+| root | `node scripts/prod-readonly-check.js <frontend-url> <api-url> <out-dir>` | Read-only production checks and screenshots (creates no data) |
 
 ## Project structure
 
@@ -132,10 +133,13 @@ for either member.
 
 ## Deployment status (verified 9 Dec 2026)
 
+**Live site:** https://farm-chain-bd-trace-391-509.vercel.app
+
 | Component | Status | Evidence |
 |---|---|---|
 | API + PostgreSQL (Render) | **Live** | [`/api/health`](https://farmchain-trace-api.onrender.com/api/health) returns 200; database-backed routes respond. The free plan has a cold start of about 18 s. |
-| Web app (Vercel) | **Not yet hosted** | Build passes. Hosting needs the team's Vercel account. Steps are in [docs/FINAL-CHECKLIST.md](docs/FINAL-CHECKLIST.md#what-is-needed-to-finish-frontend-hosting). |
+| Web app (Vercel) | **Live**: [https://farm-chain-bd-trace-391-509.vercel.app](https://farm-chain-bd-trace-391-509.vercel.app) | Read-only automated checks on 9 Dec: **45/45 passed**. They cover deep links, connection to the API, CORS, security headers, unknown-trace and invalid-login responses, and screenshots ([results](docs/deployment/production-checks-2026-12-09/RESULTS.md)). |
+| Production admin login, role dashboards, real-phone QR scan | **Pending team verification** | To be tested by the team with their own accounts. No test data is created in production. |
 
 ## Scope notes
 

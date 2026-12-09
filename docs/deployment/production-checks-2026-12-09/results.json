@@ -1,0 +1,287 @@
+{
+  "startedAt": "2026-12-09T15:37:43.660Z",
+  "finishedAt": "2026-12-09T15:38:21.910Z",
+  "frontend": "https://farm-chain-bd-trace-391-509.vercel.app",
+  "api": "https://farmchain-trace-api.onrender.com",
+  "readOnly": true,
+  "summary": {
+    "passed": 45,
+    "total": 45
+  },
+  "apiCallsSeenFromBrowser": [
+    "GET /api/public/stats -> 200",
+    "GET /api/public/trace/ZZZZZZZZZZZZZZZZ -> 404"
+  ],
+  "results": [
+    {
+      "group": "Frontend",
+      "name": "Root page loads",
+      "pass": true,
+      "detail": "HTTP 200, text/html; charset=utf-8"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /login",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /register",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /scan",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /how-it-works",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /about",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /credits",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /trace/ZZZZZZZZZZZZZZZZ",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /app",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /app/batches",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /app/admin/users",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Deep-link refresh",
+      "name": "GET /route-that-does-not-exist",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "Connectivity",
+      "name": "Frontend bundle uses production API URL",
+      "pass": true,
+      "detail": "/assets/index-BBEtnoAQ.js; contains https://farmchain-trace-api.onrender.com/api: true; contains localhost:5000: false"
+    },
+    {
+      "group": "Connectivity",
+      "name": "API health",
+      "pass": true,
+      "detail": "HTTP 200 {\"success\":true,\"data\":{\"status\":\"ok\",\"time\":\"2026-12-09T15:37:45.973Z\"}}"
+    },
+    {
+      "group": "CORS",
+      "name": "Preflight from frontend origin allowed",
+      "pass": true,
+      "detail": "HTTP 204, allow-origin=https://farm-chain-bd-trace-391-509.vercel.app, allow-methods=GET,POST,PUT,PATCH,DELETE,OPTIONS"
+    },
+    {
+      "group": "CORS",
+      "name": "GET from frontend origin allowed",
+      "pass": true,
+      "detail": "allow-origin=https://farm-chain-bd-trace-391-509.vercel.app"
+    },
+    {
+      "group": "CORS",
+      "name": "Preflight from foreign origin rejected",
+      "pass": true,
+      "detail": "HTTP 404, allow-origin=(none)"
+    },
+    {
+      "group": "CORS",
+      "name": "GET from foreign origin gets no allow-origin header",
+      "pass": true,
+      "detail": "allow-origin=(none)"
+    },
+    {
+      "group": "Security headers (frontend)",
+      "name": "X-Content-Type-Options: nosniff",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "group": "Security headers (frontend)",
+      "name": "X-Frame-Options: DENY",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "group": "Security headers (frontend)",
+      "name": "Referrer-Policy",
+      "pass": true,
+      "detail": "strict-origin-when-cross-origin"
+    },
+    {
+      "group": "Security headers (frontend)",
+      "name": "Permissions-Policy (camera self only)",
+      "pass": true,
+      "detail": "camera=(self), microphone=(), geolocation=()"
+    },
+    {
+      "group": "Security headers (frontend)",
+      "name": "Strict-Transport-Security",
+      "pass": true,
+      "detail": "max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "group": "Security headers (API)",
+      "name": "Strict-Transport-Security",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "group": "Security headers (API)",
+      "name": "Content-Security-Policy",
+      "pass": true,
+      "detail": "default-src 'self';base-uri 'self';font-src 'self' https: da"
+    },
+    {
+      "group": "Security headers (API)",
+      "name": "X-Content-Type-Options: nosniff",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "group": "Security headers (API)",
+      "name": "X-Frame-Options",
+      "pass": true,
+      "detail": "SAMEORIGIN"
+    },
+    {
+      "group": "Security headers (API)",
+      "name": "No X-Powered-By",
+      "pass": true,
+      "detail": "(absent)"
+    },
+    {
+      "group": "Public trace",
+      "name": "Unknown trace code returns 404 with message",
+      "pass": true,
+      "detail": "HTTP 404 {\"success\":false,\"message\":\"No product was found for this traceability code.\"}"
+    },
+    {
+      "group": "Public trace",
+      "name": "Malformed trace code rejected by validation",
+      "pass": true,
+      "detail": "HTTP 422"
+    },
+    {
+      "group": "Authentication",
+      "name": "Invalid login rejected with 401 and generic message",
+      "pass": true,
+      "detail": "HTTP 401 {\"success\":false,\"message\":\"Invalid email or password.\"}"
+    },
+    {
+      "group": "Authentication",
+      "name": "Invalid login response carries no token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Authentication",
+      "name": "Login rate-limit headers present",
+      "pass": true,
+      "detail": "10;w=900"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/ renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /, screenshot screenshots/01-home-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/login renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /login, screenshot screenshots/02-login-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/register renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /register, screenshot screenshots/03-register-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/scan renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /scan, screenshot screenshots/04-scan-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/how-it-works renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /how-it-works, screenshot screenshots/05-how-it-works-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/trace/ZZZZZZZZZZZZZZZZ renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /trace/ZZZZZZZZZZZZZZZZ, screenshot screenshots/06-trace-unknown-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/app/admin/users renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /login, screenshot screenshots/07-protected-redirect-desktop.png"
+    },
+    {
+      "group": "Browser (desktop)",
+      "name": "/route-that-does-not-exist renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /route-that-does-not-exist, screenshot screenshots/08-unknown-route-desktop.png"
+    },
+    {
+      "group": "Browser (mobile)",
+      "name": "/ renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /, screenshot screenshots/01-home-mobile.png"
+    },
+    {
+      "group": "Browser (mobile)",
+      "name": "/scan renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /scan, screenshot screenshots/04-scan-mobile.png"
+    },
+    {
+      "group": "Browser (mobile)",
+      "name": "/trace/ZZZZZZZZZZZZZZZZ renders",
+      "pass": true,
+      "detail": "HTTP 200, final path /trace/ZZZZZZZZZZZZZZZZ, screenshot screenshots/06-trace-unknown-mobile.png"
+    },
+    {
+      "group": "Browser",
+      "name": "No write requests attempted by the pages",
+      "pass": true,
+      "detail": "none"
+    }
+  ]
+}

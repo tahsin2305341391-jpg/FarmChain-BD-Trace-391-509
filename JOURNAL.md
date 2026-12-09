@@ -129,7 +129,7 @@ listed separately and are not counted as either member's contribution.
 | Sun 06 Dec | No verifiable historical evidence available | — | — | — |
 | Mon 07 Dec | Verified (Drive metadata) | Team (author not recorded) | Assessment 01/02 updated; CA3 drafts, UML sequence/class documents and Assessment 03 created; Drive folder “SE 331_Farmchain_391_509” created (21:06); Lab Report PDF created (21:15). | Drive file metadata |
 | Tue 08 Dec | Verified (Git + Drive + test logs) | Team, with AI assistance (Claude) | Lab Final DOCX created (13:51) and PDF exported (17:06). AI-assisted commits: restored the three reverted fixes (1fe4566, auto-deployed to Render), added diagram sources and executed test evidence (bfb69a4), added CA1, CA2 and CA3 DOCX/PDF (f718dc5, bee9948, 087fe2f). Jest 99/99 passed (19:24 UTC); 31/31 manual UI cases passed. | Drive metadata; commits 1fe4566, bfb69a4, f718dc5, bee9948, 087fe2f; docs/LAB-REPORT/Testing/ |
-| Wed 09 Dec | Verified (Git) | Team, with AI assistance (Claude) | Lab Report / Lab Final audit added (originals left unchanged by team decision); AD-13 labelled as reconstructed; CA1 commit count corrected; JOURNAL.md, CONTRIBUTING.md, README and final checklist added; Notion tracker created; live Render API verified (health 200, database responding). Submission date. | 163e7f2, 376a96c and later commits on 9 Dec; live checks of farmchain-trace-api.onrender.com |
+| Wed 09 Dec | Verified (Git) | Team, with AI assistance (Claude) | Lab Report / Lab Final audit added (originals left unchanged by team decision); AD-13 labelled as reconstructed; CA1 commit count corrected; JOURNAL.md, CONTRIBUTING.md, README and final checklist added; Notion tracker created; live Render API verified (health 200, database responding); frontend live on Vercel and read-only production checks 45/45 passed. Submission date. | 163e7f2, 376a96c and later commits on 9 Dec; live checks of farmchain-trace-api.onrender.com |
 
 ## Detailed entries for dates with evidence
 
@@ -242,7 +242,12 @@ Recorded in detail in the first repository's own `JOURNAL.md`.
   - `https://farmchain-trace-api.onrender.com/api/health` returned 200.
   - Database-backed routes responded with 404/401 as expected.
   - GitHub shows the last Render deploy at 1fe4566 (8 Dec, success).
-  - No hosted frontend was found.
+  - Frontend deployed by the team on Vercel: https://farm-chain-bd-trace-391-509.vercel.app.
+  - Read-only production checks (`scripts/prod-readonly-check.js`, 15:37 UTC): **45/45 passed**. Covered: deep links,
+    connection to the API, CORS allow/reject, security headers, unknown trace 404, invalid login 401, and desktop
+    and mobile screenshots. Evidence: `docs/deployment/production-checks-2026-12-09/RESULTS.md`. No production data was created; `scripts/e2e.js` was not run.
+  - Team manual check (reported): login page, API health, public product trace, SHA-256 hash display.
+  - Still pending team verification: production admin login, role dashboards, real-phone QR scan.
 
 ## Notion
 
